@@ -2,6 +2,8 @@
 
 A small web app for comparing **normalized movesets** in the Temple of Time in Ocarina of Time (Switch 2): how far each moveset travels, and how many degrees each one turns the camera.
 
+DEMO: https://crystalsaver.github.io/OoTR-normalized-movesets/
+
 A normalized moveset is a set of inputs that always gives the same result when done the same way: the same distance
 travelled, or the same camera turn. Knowing how far one execution goes lets you count your way to a spot or an angle, which
 helps speedrunners build precise setups and blindfolded runners play without seeing the screen.
@@ -10,7 +12,7 @@ By Saver / CrystalSaver.
 
 ## Opening the app
 
-Open `index.html` in a browser (Chrome or Edge recommended). Nothing needs to be installed and no server is
+Use the link above, or download this repo and open `index.html` in a browser (Chrome or Edge recommended). Nothing needs to be installed and no server is
 needed: it works straight from the folder.
 
 When both lists are empty (a first visit, or after a reset), the app offers to load all the measured movesets (32
