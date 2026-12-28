@@ -13,8 +13,9 @@ By Saver / CrystalSaver.
 Open `index.html` in a browser (Chrome or Edge recommended). Nothing needs to be installed and no server is
 needed: it works straight from the folder.
 
-The app starts empty. To load all the measured movesets (32 Straight; Angle: 22 Left, 15 Right), click **Import JSON**
-and pick `OoTR-normalizations-master.json` from this folder.
+When both lists are empty (a first visit, or after a reset), the app offers to load all the measured movesets (32
+Straight; Angle: 22 Left, 15 Right) from `OoTR-normalizations-master.json`. Opened straight from the folder, browsers
+block this, so click **Import JSON** and pick that file instead.
 
 Movesets are saved in that browser only (local storage). Use **Export JSON** to keep a backup or share your data, and
 **Import JSON** to load a file. **Reset entire app to default** (at the bottom of Initial settings) deletes all movesets

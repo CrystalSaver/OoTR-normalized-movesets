@@ -364,6 +364,21 @@
                 </div>
             </dialog>
 
+            <dialog id="masterDialog" class="imgdialog" aria-labelledby="masterDialogTitle">
+                <h2 id="masterDialogTitle">Load default movesets?</h2>
+                <button id="masterX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <p class="delmsg">No movesets found on startup. Would you like to load the master movesets file?</p>
+                <p class="delmsg resetnote" id="masterMsg"></p>
+                <div class="row">
+                    <button id="masterNo">No thanks</button>
+                    <button id="masterLoad">Load</button>
+                </div>
+            </dialog>
+
             <dialog id="resetDialog" class="imgdialog" aria-labelledby="resetDialogTitle">
                 <h2 id="resetDialogTitle">Reset entire app</h2>
                 <button id="resetX" class="dialogx" title="Close" aria-label="Close">

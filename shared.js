@@ -1389,8 +1389,14 @@ $("importFile").onchange = async () => {
     const file = $("importFile").files[0];
     $("importFile").value = ""; // allow re-importing the same file
     if (!file) return;
+    importText(await file.text(), file.name);
+};
+
+// Imports a JSON file's text (Import JSON, or the master file loaded at start-up when auto is true).
+// auto: no Add / Replace question (the lists are empty), not counted as a change since the last export
+async function importText(text, fileName, { auto = false } = {}) {
     try {
-        const data = JSON.parse(await file.text());
+        const data = JSON.parse(text);
         const sections = []; // [mode, { settings?, movesets? }]
         const looksAngle = (a) => a.length > 0 && a.every((m) => m && (m.dir != null || m.deg != null));
         if (Array.isArray(data)) sections.push([looksAngle(data) ? "angle" : "straight", { movesets: data }]);
@@ -1413,8 +1419,8 @@ $("importFile").onchange = async () => {
         }
         // with no movesets in either list there is nothing to add to or replace, so the file just loads
         const empty = !states.straight.custom.length && !states.angle.custom.length;
-        const choice = empty ? "add" : await askImportChoice(file.name, plan);
-        if (!choice) return setStatus(`Import of ${file.name} cancelled.`);
+        const choice = empty ? "add" : await askImportChoice(fileName, plan);
+        if (!choice) return setStatus(`Import of ${fileName} cancelled.`);
         if (choice === "replace") clearMovesets();
         const parts = [];
         for (const p of plan) {
@@ -1433,13 +1439,53 @@ $("importFile").onchange = async () => {
         }
         renderList();
         draw();
+        if (auto) {
+            const n = (k) => states[k].custom.length;
+            return setStatus(
+                `Loaded the master movesets (${n("straight")} straight, ${n("angle")} angle). ` +
+                    "Tick them in the list to show them."
+            );
+        }
         if (plan.some((p) => p.parsed && p.parsed.length)) noteMovesetChange();
         const how = choice === "replace" ? " (replaced your list)" : "";
-        setStatus(`Imported ${file.name}${how}: ${parts.join("; ")}. Tick them in the list to show them.`);
+        setStatus(`Imported ${fileName}${how}: ${parts.join("; ")}. Tick them in the list to show them.`);
     } catch (err) {
-        setStatus(`Could not import ${file.name}: ${err.message}`, false);
+        setStatus(`Could not import ${fileName}: ${err.message}`, false);
     }
-};
+}
+
+// The master file shipped beside index.html: when the app opens with both lists empty (a first visit, or after
+// "Reset entire app to default"), a window offers to load it (asked every time; No thanks / × / Esc leave the lists
+// empty). Opened from a folder on disk, browsers block reading it, so the status line says to use Import JSON instead.
+const MASTER_FILE = "OoTR-normalizations-master.json";
+
+async function offerMasterIfEmpty() {
+    if (states.straight.custom.length || states.angle.custom.length) return;
+    let text;
+    let data;
+    try {
+        const res = await fetch(MASTER_FILE, { cache: "no-cache" }); // pick up an updated master file
+        if (!res.ok) throw new Error(res.statusText);
+        text = await res.text();
+        data = JSON.parse(text);
+    } catch {
+        return setStatus(`To load the master movesets, use Import JSON and pick ${MASTER_FILE}.`);
+    }
+    const straight = data.straight?.movesets?.length ?? 0;
+    const angle = Array.isArray(data.angle?.movesets) ? data.angle.movesets : [];
+    const dirCount = (d) => angle.filter((m) => m && m.dir === d).length;
+    $("masterMsg").textContent =
+        "This will load all normalized movements from the master JSON file " +
+        `(${straight} Straight; Angle: ${dirCount("L")} Left, ${dirCount("R")} Right).`;
+    const dlg = $("masterDialog");
+    $("masterLoad").onclick = () => {
+        dlg.close();
+        importText(text, MASTER_FILE, { auto: true });
+    };
+    $("masterNo").onclick = $("masterX").onclick = () => dlg.close();
+    dlg.showModal();
+    $("masterLoad").focus();
+}
 
 // ---- Zoom ----
 // zoomMode: "fit" | "width" | "1" | "rings" (preset buttons), "custom" (+/− buttons) or "compare" (straight
@@ -1589,4 +1635,5 @@ document.addEventListener("DOMContentLoaded", () => {
     syncGoalUi();
     setMode(mode, { force: true });
     if (!isAngle() && S.viewMode === "full") main.scrollTop = main.scrollHeight; // start at the bottom, where the moves start
+    offerMasterIfEmpty();
 });
