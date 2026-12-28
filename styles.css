@@ -1,0 +1,1842 @@
+/* OoTR Normalizations: styles for both modes (Straight and Angle). */
+:root {
+    --bg: #1d2124;
+    --panel: #272c30;
+    --line: #444b50;
+    --text: #e6e8e6;
+    --muted: #9aa3a6;
+    --accent: #ffcc33;
+    --goal: #7dff9a; /* the end goal, done / ok text (COLOR_GOAL in constants.js) */
+    --danger: #ff6b6b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* slim, quiet scrollbars everywhere (legend, moveset list, menus, view): a thin rounded thumb, no track or arrows */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+/* Firefox has no ::-webkit-scrollbar; these give it the closest look */
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font:
+        14px/1.4 system-ui,
+        sans-serif;
+}
+
+.layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+aside {
+    width: 450px;
+    flex: none;
+    transition: margin-left 0.25s ease;
+    padding: 18px;
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+h1 {
+    font-size: 17px;
+    margin: 0;
+}
+
+h2 {
+    font-size: 15px;
+    margin: 0;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+button,
+input[type="text"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+    width: 100%;
+    padding: 7px 8px;
+    font: inherit;
+    color: var(--text);
+    background: #1d2124;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    border-color: #6b7479;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button.primary {
+    background: var(--accent);
+    color: #1d2124;
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.row {
+    display: flex;
+    gap: 6px;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.row button.on {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 14px;
+    margin: 0;
+}
+
+.check input {
+    margin: 0;
+}
+
+/* "Plot only one rotation" with its error margin on the right */
+.check.subopt {
+    padding-left: 22px;
+} /* an option that belongs to the one above it */
+
+.lapline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.lapline .check {
+    white-space: nowrap;
+}
+
+.lapmargin {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+} /* small "Error Margin" label above its box */
+
+.lapmargin .lmbox {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.lapmargin input[type="number"].tiny {
+    width: 58px;
+    padding: 3px 6px;
+}
+
+.lapmargin.disabled {
+    opacity: 0.45;
+}
+
+.check input[type="number"].tiny {
+    width: 62px;
+    padding: 3px 6px;
+    flex: none;
+}
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card.editing {
+    border-color: var(--accent);
+}
+
+.grow {
+    flex: 1;
+    min-height: 260px;
+}
+
+.step {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.step.done {
+    color: var(--goal);
+}
+
+.step.err {
+    color: var(--danger);
+}
+
+/* the editor's "Also used by …" note under the name, with "Use a free color" */
+.colorwarn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.colorwarn span {
+    flex: 1;
+    min-width: 0;
+}
+
+.colorwarn button {
+    flex: none;
+    width: auto;
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+/* the editor's "N movesets are measured against this one" (angle) */
+.deps summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.deps summary:hover {
+    color: var(--accent);
+}
+
+.deps .deplist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 6px;
+    font-size: 12.5px;
+}
+
+.deps .deplist .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 5px;
+    border-radius: 50%;
+}
+
+/* "5 moveset changes since your last export…" under Import / Export */
+.step.reminder {
+    color: var(--accent);
+}
+
+/* the "Delete moveset" window */
+.imgdialog .delmsg {
+    margin: 0 0 6px;
+    font-size: 14px;
+}
+
+.imgdialog .resetrow {
+    display: flex;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #454c51;
+}
+
+.imgdialog .resetrow button {
+    flex: 1;
+}
+
+.imgdialog .resetnote {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.imgdialog .delname {
+    margin: 0 0 14px;
+    font-weight: 700;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* mode-specific parts: straight (distance) vs angle */
+body.mode-angle .only-straight,
+body:not(.mode-angle) .only-angle {
+    display: none !important;
+}
+
+.modeswitch button {
+    font-weight: 600;
+}
+
+/* moveset checklist: the filter row (opened by the 🔍 beside the count) */
+.filterrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filterrow input {
+    flex: 1;
+}
+
+.countrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin: -4px 0;
+}
+
+.countbtns {
+    display: flex;
+    gap: 2px;
+}
+
+#reqFilterBtn,
+#filterBtn,
+#filterClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+#reqFilterBtn svg,
+#filterBtn svg,
+#filterClose svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+#filterClose svg {
+    width: 11px;
+    height: 11px;
+}
+
+#filterBtn[aria-expanded="true"] {
+    color: var(--text);
+}
+
+#filterBtn.on,
+#reqFilterBtn.on {
+    color: var(--accent);
+}
+
+.imgdialog .reqfhint {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+.imgdialog .reqlist {
+    margin-bottom: 8px;
+}
+
+.list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 -6px;
+    padding: 0;
+    list-style: none;
+}
+
+/* columns: checkbox | colour | Name | Pts | Dist | edit   (angle mode adds L/R after Name) */
+.item,
+.colhead {
+    display: grid;
+    grid-template-columns: 16px 18px minmax(0, 1fr) 40px 60px 22px;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+body.mode-angle .item,
+body.mode-angle .colhead {
+    grid-template-columns: 16px 18px minmax(0, 1fr) 24px 36px 62px 22px;
+}
+
+.item {
+    cursor: grab;
+}
+
+.item.dragging {
+    opacity: 0.4;
+}
+
+.item.drop-before {
+    box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.item.drop-after {
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.colhead .order-h {
+    grid-column: 2;
+    justify-self: center;
+}
+
+.colhead #selectAll {
+    grid-column: 1;
+    margin: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.colhead {
+    padding-top: 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    margin: 0 -6px;
+}
+
+.colhead .sortbtn {
+    width: auto;
+    padding: 2px 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.colhead .sortbtn:hover {
+    color: var(--text);
+}
+
+.colhead .sortbtn.active {
+    color: var(--accent);
+}
+
+.colhead .sortbtn .arrow {
+    font-size: 9px;
+}
+
+.colhead .name-h {
+    grid-column: 3;
+    justify-self: start;
+}
+
+.colhead .num-h {
+    justify-self: end;
+}
+
+.colhead .dir-h {
+    justify-self: center;
+}
+
+.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.cnt {
+    color: var(--muted);
+}
+
+.tag {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 0;
+}
+
+.tag.L {
+    background: #2c4a63;
+    color: #a8d8ff;
+}
+
+.tag.R {
+    background: #63452c;
+    color: #ffd2a8;
+}
+
+.item:hover {
+    background: #30363a;
+}
+
+.item input[type="checkbox"] {
+    margin: 0;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+}
+
+.swatch {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 2px solid #111;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.swatch input {
+    position: absolute;
+    inset: -6px;
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.meta {
+    min-width: 0;
+    cursor: pointer;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.px {
+    font-weight: 600;
+}
+
+/* ⋯ settings menu */
+.titlebar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menubtn {
+    width: 34px;
+    height: 30px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+.menubtn[aria-expanded="true"]:not(.asidebtn) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    background: var(--panel);
+    border: 1px solid #5a6267;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+}
+
+.menu.hidden {
+    display: none;
+}
+
+.menuhead {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #454c51;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--accent);
+}
+
+.menuhead.nosep {
+    padding-top: 0;
+    border-top: none;
+}
+
+.menudisplay {
+    padding-top: 12px;
+    border-top: 1px solid #454c51;
+}
+
+.menusec {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menusep {
+    border-top: 1px solid #454c51;
+    margin: 2px 0;
+}
+
+/* "Point settings" and "Plotting limits": sections of the ⋯ menu that fold open */
+.menufold summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 2px 0;
+}
+
+.menufold summary:hover {
+    color: var(--accent);
+}
+
+.menufold .foldbody {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 9px;
+    padding-left: 10px;
+    border-left: 2px solid #454c51;
+}
+
+.menuexport {
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #454c51;
+}
+
+.plotopts .inline.disabled label,
+.plotopts .inline.disabled input,
+.plotopts .check.disabled {
+    opacity: 0.45;
+}
+
+/* "Export as image" dialog */
+.imgdialog {
+    width: 380px;
+    padding: 18px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid #5a6267;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* × close button in a window's top-right corner */
+.dialogx {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+}
+
+/* a drawn ×: the text character sits off-centre because of the font's metrics */
+.dialogx svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    fill: none;
+}
+
+.dialogx:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.imgdialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.imgdialog h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.imgchoices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.imgdialog .choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.imgdialog .choice span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.imgdialog .choice:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.imgdialog .step {
+    min-height: 18px;
+    margin-bottom: 8px;
+}
+
+.goalrow input[type="text"] {
+    flex: 2;
+}
+
+.goalrow input[type="number"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.goalrow select {
+    flex: 1.1;
+    min-width: 0;
+}
+
+.meta.oneline {
+    display: block;
+    white-space: nowrap;
+} /* only while measuring whether a name fits on one line */
+
+.meta.small {
+    font-size: 11px;
+} /* a name too long for one line at the normal size */
+
+.note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 3px;
+} /* marks a moveset that has a comment */
+
+.linknote {
+    text-decoration: none;
+    cursor: pointer;
+} /* opens the moveset's reference link in a new tab */
+
+.linknote:hover {
+    filter: brightness(1.4);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 54px;
+    line-height: 1.35;
+}
+
+.icon {
+    flex: none;
+    width: 22px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.icon:hover:not(:disabled) {
+    background: #3a4146;
+    color: var(--text);
+}
+
+button.danger {
+    color: var(--danger);
+}
+
+button.danger:hover:not(:disabled) {
+    border-color: var(--danger);
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 6px;
+}
+
+.count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* editor: measure degrees per step against a reference moveset */
+.measure {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 9px;
+}
+
+.measure summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.measure[open] summary {
+    margin-bottom: 8px;
+}
+
+.measure .mline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.measure .mline input {
+    flex: none;
+    width: 50px;
+    padding: 4px 6px;
+}
+
+/* step counts show 4 digits (e.g. 1060) beside the spinner arrows */
+.measure .mline #mSteps,
+.measure .mline .mRefSteps {
+    width: 68px;
+}
+
+.measure .mline select {
+    flex: none;
+    width: auto;
+    padding: 4px 2px;
+}
+
+.measure .mline .mRefSel {
+    flex: 1;
+    min-width: 0;
+}
+
+.measure .mline .mRefWord {
+    flex: none;
+    margin-right: 4px;
+}
+
+.measure .mline .mRefDel {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    line-height: 1;
+}
+
+.measure .maddref {
+    margin-bottom: 7px;
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+.plotopts {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.plotopts .inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.plotopts .inline label {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.plotopts .zeroline {
+    margin-top: 6px;
+}
+
+.plotopts .zeroline input {
+    flex: none;
+    width: 76px;
+}
+
+.plotopts .zeroline .unit {
+    flex: 1;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.plotopts .zeroline button {
+    width: auto;
+    padding: 4px 10px;
+}
+
+.plotopts .zeroline button.on {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.plotopts .inline input {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 7px;
+}
+
+.plotopts .sizeline input[type="range"] {
+    padding: 0;
+    accent-color: var(--accent);
+}
+
+.plotopts .sizeline .unit {
+    width: 36px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.plotopts .sizeline button {
+    width: auto;
+    padding: 4px 10px;
+}
+
+/* sliders line up: the same label width (and value width) on every row of a fold */
+.plotopts .sizeline > label:first-child {
+    flex: none;
+    width: 90px;
+}
+
+.plotopts .animsec .sizeline > label:first-child {
+    width: 44px;
+}
+
+.plotopts .animsec .sizeline .unit {
+    width: 72px;
+}
+
+.viewer {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    overflow: hidden; /* a legend dragged past the left edge is cut off here, not drawn over the aside */
+}
+
+main {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    display: flex;
+    align-items: flex-start;
+}
+
+#chart {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+}
+
+.chart-on main,
+.chart-on .zoomctl {
+    visibility: hidden;
+}
+
+.zoomctl,
+.results {
+    position: absolute;
+    top: 14px;
+    padding: 4px;
+    background: rgba(39, 44, 48, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.zoomctl {
+    top: auto;
+    bottom: 22px; /* bottom-right corner, clear of the view's scrollbars */
+    right: 28px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.zoomctl button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.zoomctl #zoomPct {
+    width: 56px;
+    padding: 4px 2px;
+    text-align: center;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    cursor: text;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* angle mode: the legend, a table of the plotted movesets */
+.results {
+    left: 14px;
+    max-width: calc(100% - 180px);
+    max-height: calc(100% - 28px); /* angle.js caps it at 35 movesets (fitLegendHeight) */
+    /* vertical scrolling only: Chrome/Edge can leave a stale horizontal scrollbar when the vertical one appears */
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 8px 11px;
+    font-size: 12.5px;
+}
+
+.results .rtitle {
+    position: relative;
+    padding-right: 28px;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    color: var(--muted);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.results.dragging {
+    opacity: 0.85;
+}
+
+.results.dragging .rtitle {
+    cursor: grabbing;
+}
+
+.results.moved .rtitle {
+    padding-right: 54px;
+}
+
+/* top-right buttons: collapse/expand, then reset position (only once the legend has been moved) */
+.results .rbtns {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+    display: flex;
+    gap: 4px;
+}
+
+.results .rbtns button {
+    width: 22px;
+    height: 20px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.results .rreset {
+    display: none;
+}
+
+.results.moved .rreset {
+    display: block;
+}
+
+.results.collapsed .legend {
+    display: none;
+}
+
+.legend {
+    margin-top: 4px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.legend th {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: left;
+    padding: 0 0 3px 10px;
+    white-space: nowrap;
+}
+
+.legend td {
+    padding: 2px 0 2px 10px;
+    white-space: nowrap;
+}
+
+.legend th:first-child,
+.legend td:first-child {
+    padding-left: 0;
+}
+
+.legend .num {
+    text-align: right;
+}
+
+.legend td.name {
+    padding-left: 6px;
+    font-weight: 700;
+}
+
+.legend th.name {
+    padding-left: 6px;
+}
+
+/* "ring": a moveset drawn as a solid ring ("Draw movesets over N points as a solid ring") */
+.legend .thinnote {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.legend .tag {
+    display: inline-block;
+    width: 20px;
+}
+
+.legend tbody tr {
+    cursor: default;
+}
+
+.legend tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.legend tr.dim {
+    opacity: 0.4;
+} /* another row is hovered */
+
+.legend .ast {
+    display: inline-block;
+    width: 0.5em;
+    margin-right: -0.5em;
+    text-align: left;
+    color: #ffd27a;
+} /* "inexact" mark; hangs past the number so the numbers stay aligned */
+
+.legend .miss {
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+.results .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #111;
+    vertical-align: -1px;
+}
+
+.results .hit {
+    color: #ffb0a8;
+} /* stopped by self-overlap */
+
+.results .ok {
+    color: var(--goal);
+} /* has not overlapped yet */
+
+.stage {
+    position: relative;
+    margin: 16px auto;
+    flex: none;
+} /* auto margins centre without clipping when zoomed in */
+
+.stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.stage svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.stage.picking {
+    cursor: crosshair;
+}
+
+/* an input with a small icon button to its right (Final point + set-to-target) */
+.inputbtn {
+    display: flex;
+    gap: 6px;
+}
+
+.inputbtn input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* editor: the start-time box beside the reference link */
+.inputbtn #newLinkTime {
+    flex: none;
+    width: 70px;
+}
+
+.inputbtn .iconbtn {
+    flex: none;
+    width: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* straight editor: the ⌖ button beside Distance while picking on the (orange) line */
+.inputbtn .iconbtn.on {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* angle editor: three ways to set the degrees per step, each with a "Use this method" tick (only one at a time) */
+/* the "Use this method" tick sits at the right of each section's title row */
+.method summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.method summary::before {
+    content: "▸";
+    width: 10px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.method details[open] > summary::before {
+    content: "▾";
+}
+
+.method summary::-webkit-details-marker {
+    display: none;
+}
+
+.method .mtitle {
+    flex: 1;
+}
+
+.method .usepick {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--text);
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.method .usepick input {
+    margin: 0;
+}
+
+.measure .mfield {
+    margin-bottom: 8px;
+}
+
+.measure.off > :not(summary) {
+    opacity: 0.45;
+}
+
+.measure.off summary .mtitle {
+    opacity: 0.7;
+}
+
+/* "Steps to plot": a slider from 0 (own count) to the max typed beside it */
+.plotopts .stepshead {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.plotopts .stepshead label {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.plotopts .stepshead #aStepsVal {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.plotopts .stepsmax {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.plotopts .inline .stepsmax input {
+    flex: none;
+    width: 66px;
+}
+
+.plotopts .stepsplot.disabled {
+    opacity: 0.45;
+}
+
+/* the aside slides out to the left, leaving a strip with its « / » button (the view widens to fill the space) */
+.titlebtns {
+    display: flex;
+    gap: 6px;
+}
+
+.asidebtn {
+    font-size: 18px;
+}
+
+.layout.aside-hidden aside {
+    margin-left: -390px; /* 450px wide: a 60px strip stays, holding the button */
+    overflow: hidden;
+}
+
+.layout.aside-hidden aside > :not(.titlebar),
+.layout.aside-hidden .titlebar > .apptitle,
+.layout.aside-hidden #menuBtn {
+    visibility: hidden;
+}
+
+/* "Last updated" line under the title: small and faded */
+.appversion {
+    margin-top: 1px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+
+.appversion #appVersion {
+    opacity: 0.6;
+}
+
+/* "About" beside the date: looks like a quiet link, not a button */
+.linkbtn {
+    display: inline;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    color: var(--muted);
+    background: none;
+    border: none;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.linkbtn:hover,
+.linkbtn:focus-visible {
+    color: var(--accent);
+    background: none;
+}
+
+/* About window */
+.imgdialog.about {
+    width: min(560px, 92vw);
+}
+
+.about .aboutbody {
+    max-height: min(68vh, 620px);
+    overflow-y: auto;
+    margin: 0 -6px 12px 0;
+    padding-right: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.imgdialog.about h2 {
+    margin-bottom: 2px;
+}
+
+.about .aboutby {
+    margin-bottom: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+
+.about h3 {
+    margin: 14px 0 4px;
+    font-size: 14px;
+    color: var(--accent);
+}
+
+/* a section that starts folded ("The journey I went through"): its summary looks like the other headings */
+.about .aboutfold summary {
+    margin: 14px 0 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.about .aboutfold summary:hover {
+    text-decoration: underline;
+}
+
+.about h3:first-child {
+    margin-top: 0;
+}
+
+.about p,
+.about ul {
+    margin: 0 0 8px;
+}
+
+.about ul {
+    padding-left: 18px;
+}
+
+.about li {
+    margin-bottom: 4px;
+}
+
+.abouttable {
+    width: 100%;
+    margin: 4px 0 10px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.abouttable th,
+.abouttable td {
+    padding: 4px 6px;
+    text-align: left;
+    border-bottom: 1px solid #454c50;
+}
+
+.abouttable th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.abouttable td:last-child,
+.abouttable th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.about .aboutnote {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* editor: color */
+.colorrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.swatch.big {
+    width: 26px;
+    height: 26px;
+}
+
+#newColorHex {
+    width: 90px;
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+#newColorHex.bad,
+#newLink.bad,
+#newLinkTime.bad {
+    border-color: var(--danger);
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.palette button {
+    aspect-ratio: 1;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 1px solid #111;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.palette button:hover {
+    outline: 1px solid var(--text);
+}
+
+.palette button.on {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+}
+
+/* editor: × at the top right, same as Cancel */
+.edithead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.edithead h2 {
+    margin: 0;
+}
+
+/* the initial settings window's × (.dialogx), sitting in the title row instead of absolutely positioned */
+.dialogx.editclose {
+    position: static;
+    flex: none;
+}
+
+/* small gray hint under a field */
+.mhint {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+/* reference moveset picker: the closed button (name, L/R, degrees) and its three-column list */
+.measure .mline .refPick {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    font: inherit;
+    text-align: left;
+    color: var(--text);
+    background: #1d2124;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.refPick .rpname {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.refPick .tag,
+.refmenu .tag {
+    flex: none;
+    width: 20px;
+}
+
+.refPick .rpdeg {
+    flex: none;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.refPick .rpcaret {
+    flex: none;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.refmenu {
+    position: fixed;
+    z-index: 50;
+    overflow-y: auto;
+    padding: 4px;
+    font-size: 13px;
+    background: #23282b;
+    border: 1px solid #5a6267;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    outline: none;
+}
+
+/* one grid for the whole list (rows use subgrid), so every row and the header share the same column widths */
+.refmenu:not(.hidden) {
+    display: grid;
+    grid-template-columns: 1fr 20px auto;
+    column-gap: 12px;
+    align-content: start;
+}
+
+.refmenu .rmhead,
+.refmenu .rmitem {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    column-gap: 12px;
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+
+.refmenu .rmhead {
+    position: sticky;
+    top: -4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    background: #23282b;
+}
+
+.refmenu .rmhead span:nth-child(2) {
+    text-align: center;
+}
+
+.refmenu .rmitem {
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.refmenu .rmitem.active {
+    background: #343b40;
+}
+
+.refmenu .rmitem.on .rpname {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.refmenu .rmpad {
+    visibility: hidden;
+}
+
+.refmenu .rmdeg {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.zoomctl #zoomPct:hover {
+    border-color: var(--line);
+}
+
+.zoomctl #zoomPct:focus {
+    color: var(--text);
+    background: #1d2124;
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* editor: the color circle beside the name, and its popup */
+.namerow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.namerow #newName {
+    flex: 1;
+    min-width: 0;
+}
+
+.colorbtn {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 2px solid #111;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.colorbtn:hover:not(:disabled),
+.colorbtn[aria-expanded="true"] {
+    border-color: #111;
+    box-shadow: 0 0 0 2px var(--text);
+}
+
+.colorpop {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    padding: 10px;
+    background: #23282b;
+    border: 1px solid #5a6267;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* editor (angle): requirements */
+.reqlist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+}
+
+.reqlist .check.off {
+    opacity: 0.45;
+}
+
+/* the items inside the requirements list span its two columns as their own grid */
+.reqlist .reqsub {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+}
+
+.reqlist .reqmore,
+.reqlist .reqrow {
+    grid-column: 1 / -1;
+}
+
+.reqlist .reqmore summary {
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.reqlist .reqmore summary:hover {
+    color: var(--accent);
+}
+
+.reqlist .reqmore .reqsub {
+    margin-top: 4px;
+}
+
+.reqother {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reqother .check {
+    flex: none;
+}
+
+.reqother input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+}
+
+#reqSummary {
+    color: var(--text);
+}
+
+/* "Split legends for both": the right movesets' legend in the top-right corner */
+.results.right {
+    left: auto;
+    right: 28px;
+    max-height: calc(100% - 84px); /* clear of the zoom buttons in the bottom-right corner */
+}
+
+/* the "Animate" fold of the ⋯ menu */
+.animsec {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.animsec .anbtns button {
+    padding: 6px 4px;
+    font-size: 13px;
+}
+
+.animsec .anprog {
+    min-width: 72px;
+    text-align: right;
+}

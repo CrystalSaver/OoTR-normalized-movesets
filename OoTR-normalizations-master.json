@@ -1,0 +1,1565 @@
+{
+  "format": "oot-normalizations-movesets",
+  "version": 2,
+  "image": "ToT-final.png",
+  "start": {
+    "x": 957,
+    "y": 2616
+  },
+  "exported": "2026-12-27T23:32:43.868Z",
+  "straight": {
+    "settings": {
+      "goal": {
+        "name": "Navi",
+        "distance": 2100
+      },
+      "display": {
+        "numbers": false,
+        "backgroundImage": true,
+        "pathLines": false,
+        "movesetNames": true,
+        "endTicks": false,
+        "finishLine": false,
+        "combineIdentical": true,
+        "legend": true,
+        "legendPoints": true,
+        "legendStep": true,
+        "legendEnd": false,
+        "legendPercent": false
+      },
+      "bgOpacity": 25,
+      "anim": {
+        "speed": 10
+      }
+    },
+    "movesets": [
+      {
+        "name": "ZSwingHop",
+        "count": 7,
+        "step": 309.55,
+        "endY": 449.2,
+        "color": "#7dff5a",
+        "instructions": "Holding Z. Swing + Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=30",
+        "tiePriority": true,
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "ZBowHop",
+        "count": 7,
+        "step": 309.55,
+        "endY": 449.2,
+        "color": "#e8ff3d",
+        "instructions": "Holding Z and bow in hand (not aiming). Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=100",
+        "requires": [
+          "Bow"
+        ]
+      },
+      {
+        "name": "ZHammerHop",
+        "count": 7,
+        "step": 309.55,
+        "endY": 449.2,
+        "color": "#ffb02e",
+        "instructions": "Holding Z and hammer in hand. Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=142",
+        "requires": [
+          "Hammer"
+        ]
+      },
+      {
+        "name": "ZBowAimHop",
+        "count": 7,
+        "step": 309.55,
+        "endY": 449.2,
+        "color": "#5a8cff",
+        "comment": "Aiming bow will move camera to the left ever so slightly at the end unless you ZSlash.",
+        "instructions": "Holding Z and aiming the bow. Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=76",
+        "requires": [
+          "Bow"
+        ]
+      },
+      {
+        "name": "ZSwingJS",
+        "count": 9,
+        "step": 254.25,
+        "endY": 327.8,
+        "color": "#ff3b6b",
+        "instructions": "Holding Z. Swing, then hold Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=222",
+        "tiePriority": true,
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "ZBombchuHop",
+        "count": 9,
+        "step": 249.3889,
+        "endY": 371.5,
+        "color": "#33c6ff",
+        "instructions": "Holding Z. Pull out a bombchu. Up + Jump. Hide bombchu.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=340",
+        "requires": [
+          "Bombchus"
+        ]
+      },
+      {
+        "name": "ZBombHop",
+        "count": 9,
+        "step": 242.0222,
+        "endY": 437.8,
+        "color": "#ff7a45",
+        "instructions": "Holding Z. Pull out a bomb. Up + Jump. Hide bomb.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=396",
+        "requires": [
+          "Bombs"
+        ]
+      },
+      {
+        "name": "ZSwingIronHop",
+        "count": 11,
+        "step": 194.6545,
+        "endY": 474.8,
+        "color": "#ffbb99",
+        "instructions": "Iron Boots equipped. Holding Z. Swing, then Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=450",
+        "requires": [
+          "Sword",
+          "Iron Boots"
+        ]
+      },
+      {
+        "name": "UnZRoll*",
+        "count": 13,
+        "step": 161.8,
+        "endY": 512.6,
+        "color": "#3dffd8",
+        "comment": "Very hard to calculate. Depends on how long up is held. Not really normalized but still a good measure.",
+        "instructions": "Tap Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=512",
+        "requires": []
+      },
+      {
+        "name": "ZRoll*",
+        "count": 14,
+        "step": 159.8571,
+        "endY": 378,
+        "color": "#ff5ad1",
+        "comment": "Very hard to calculate. Depends on how long up is held. Not really normalized but still a good measure.",
+        "instructions": "Holding Z. Tap Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=551",
+        "requires": []
+      },
+      {
+        "name": "UnZHop",
+        "count": 14,
+        "step": 153.86,
+        "endY": 462,
+        "color": "#33c6ff",
+        "instructions": "Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=581",
+        "requires": []
+      },
+      {
+        "name": "ZSwingUnZHop",
+        "count": 14,
+        "step": 153.8571,
+        "endY": 462,
+        "color": "#ffb02e",
+        "instructions": "Holding Z. Swing, then let go of Z, then Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=665",
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "ZSwingHoverHop",
+        "count": 17,
+        "step": 126.7059,
+        "endY": 462,
+        "color": "#c77dff",
+        "instructions": "Hover Boots equipped. Holding Z. Swing, then Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=785",
+        "requires": [
+          "Sword",
+          "Hover Boots"
+        ]
+      },
+      {
+        "name": "UnZHoverHop",
+        "count": 24,
+        "step": 90,
+        "endY": 456,
+        "color": "#3dffd8",
+        "instructions": "Hover Boots equipped. Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=974",
+        "requires": [
+          "Hover Boots"
+        ]
+      },
+      {
+        "name": "ZSwingUnZHoverHop",
+        "count": 24,
+        "step": 90,
+        "endY": 456,
+        "color": "#ff5ad1",
+        "instructions": "Hover Boots equipped. Holding Z. Swing, then let go of Z, then Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=1101",
+        "requires": [
+          "Sword",
+          "Hover Boots"
+        ]
+      },
+      {
+        "name": "UnZ3Slashes",
+        "count": 48,
+        "step": 44.1229,
+        "endY": 498.1,
+        "color": "#e4f0a8",
+        "instructions": "Slash three times consecutively.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=1227",
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "Z3Slashes",
+        "count": 54,
+        "step": 39.2759,
+        "endY": 495.1,
+        "color": "#5a8cff",
+        "instructions": "Holding Z. Slash three times consecutively.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=1382",
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "ZSwingStab",
+        "count": 107,
+        "step": 19.7121,
+        "endY": 506.8,
+        "color": "#7dff5a",
+        "instructions": "Holding Z. Swing, then Up + Swing.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=1616",
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "UnZPauseBufferedUp",
+        "count": 195,
+        "step": 10.7692,
+        "endY": 516,
+        "color": "#ff3b6b",
+        "instructions": "Pause buffer up.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=2430",
+        "requires": []
+      },
+      {
+        "name": "ZPauseBufferedUp",
+        "count": 214,
+        "step": 9.8131,
+        "endY": 516,
+        "color": "#7dff5a",
+        "instructions": "Holding Z. Pause buffer up.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=2873",
+        "requires": []
+      },
+      {
+        "name": "UnZ2Slashes",
+        "count": 432,
+        "step": 4.8611,
+        "endY": 516,
+        "color": "#33c6ff",
+        "instructions": "Slash two times consecutively (do not do a third).",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=3860",
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "ZHookHop",
+        "count": 7,
+        "step": 309.55,
+        "endY": 449.2,
+        "color": "#c77dff",
+        "instructions": "Holding Z and hookshot in hand (not aiming). Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=204",
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "ZHookAimHop",
+        "count": 7,
+        "step": 309.55,
+        "endY": 449.2,
+        "color": "#ff5ad1",
+        "instructions": "Holding Z and aiming the hookshot. Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=185",
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "ZHammerJS",
+        "count": 9,
+        "step": 254.25,
+        "endY": 327.8,
+        "color": "#3dffd8",
+        "instructions": "Hammer equipped. Holding Z. Swing, then hold Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=277",
+        "requires": [
+          "Hammer"
+        ]
+      },
+      {
+        "name": "ZSwingBiggoronJS",
+        "count": 9,
+        "step": 254.25,
+        "endY": 327.8,
+        "color": "#a8aef0",
+        "instructions": "Biggoron Sword equipped. Holding Z. Swing, then hold Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=307",
+        "requires": [
+          "Biggoron Sword"
+        ]
+      },
+      {
+        "name": "UnZIronHop*",
+        "count": 407,
+        "step": 5.1597,
+        "endY": 516,
+        "color": "#e8ff3d",
+        "comment": "Highly unreliable to plot or use. Can be more than 407 depending on how fast the up is let go.",
+        "instructions": "Iron Boots equipped. Up + Jump.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=3355",
+        "requires": [
+          "Iron Boots"
+        ]
+      },
+      {
+        "name": "ZSwingIronRoll",
+        "count": 19,
+        "step": 114.5,
+        "endY": 440.5,
+        "color": "#f0a8c6",
+        "instructions": "Iron Boots equipped. Holding Z. Swing, then Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=918",
+        "requires": [
+          "Sword",
+          "Iron Boots"
+        ]
+      },
+      {
+        "name": "UnZSwingIronRoll",
+        "count": 19,
+        "step": 114.5,
+        "endY": 440.5,
+        "color": "#ff3b6b",
+        "instructions": "Iron Boots equipped. Swing, then Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=871",
+        "requires": [
+          "Sword",
+          "Iron Boots"
+        ]
+      },
+      {
+        "name": "SwingVerticalSlash",
+        "count": 107,
+        "step": 19.6822,
+        "endY": 510,
+        "color": "#33c6ff",
+        "comment": "Redid this test a couple of times with various results. Not a good normalized move.",
+        "instructions": "Swing, then Up + Swing.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=2002",
+        "requires": [
+          "Sword"
+        ]
+      },
+      {
+        "name": "OcarinaBufferedUp",
+        "count": 135,
+        "step": 15.5556,
+        "endY": 516,
+        "color": "#ff00ff",
+        "instructions": "Use Ocarina. Hold Up and R. Cancel Ocarina. Let go of Up then let go of R.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=2160",
+        "requires": [
+          "Ocarina"
+        ]
+      },
+      {
+        "name": "UnZPauseBufferedHookUpShot",
+        "count": 730,
+        "step": 2.8767,
+        "endY": 516,
+        "color": "#90d161",
+        "comment": "Dear. God.",
+        "instructions": "Shoot a hookshot. Pause. Hold Up + ZR + R. Unpause. Let go of Up and R. Let the hookshot fire and then let go of ZR.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=4863",
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "ZSwingRoll*",
+        "count": 14,
+        "step": 151.5714,
+        "endY": 494,
+        "color": "#99ffff",
+        "comment": "Not really normalized but still a good measure.",
+        "instructions": "Holding Z. Swing. Tap Up + A.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=741",
+        "requires": [
+          "Sword"
+        ]
+      }
+    ]
+  },
+  "angle": {
+    "settings": {
+      "layout": "own",
+      "zero": 0,
+      "spiral": false,
+      "oneLap": true,
+      "lapMargin": 0.2,
+      "steps": null,
+      "stepsMax": 2000,
+      "overlap": {
+        "on": false,
+        "px": 1
+      },
+      "thin": {
+        "on": true,
+        "cap": 1300
+      },
+      "quarters": {
+        "on": false,
+        "tol": 0.2,
+        "inexact": true
+      },
+      "dotSize": 100,
+      "spacing": 100,
+      "bgOpacity": 25,
+      "anim": {
+        "mode": "step",
+        "end": "lap",
+        "max": 360,
+        "speed": 60
+      },
+      "target": {
+        "name": "Target",
+        "deg": 360,
+        "dir": "R"
+      },
+      "display": {
+        "numbers": false,
+        "backgroundImage": true,
+        "pathLines": false,
+        "movesetNames": false,
+        "legend": true,
+        "centerMarker": true,
+        "startLine": false,
+        "splitLegends": true,
+        "targetSpoke": false
+      }
+    },
+    "movesets": [
+      {
+        "name": "BowAimSTRZSlash",
+        "dir": "R",
+        "count": 88,
+        "deg": 4.1367,
+        "total": 364.03,
+        "color": "#39c680",
+        "comment": "87 is just shy of 360.",
+        "instructions": "Holding Z. Move shield right. Aim the bow. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=34194",
+        "method": "ref",
+        "self": {
+          "count": 88,
+          "laps": 1,
+          "final": 6.782
+        },
+        "measure": {
+          "steps": 88,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 20
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield",
+          "Bow"
+        ]
+      },
+      {
+        "name": "HookAimPauseL",
+        "dir": "L",
+        "count": 289,
+        "deg": 1.2457,
+        "total": 360,
+        "color": "#e8ff3d",
+        "instructions": "Setup: Fire the hookshot once to keep the scope in front. Tap L/R once to bring up the quick menu.\n\nExecution: Pause. Hold R and CamLeft. Unpause. Let go of CamLeft then R. Repeat.\n\nAppeared to do a perfect 360.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=11896",
+        "method": "self",
+        "self": {
+          "count": 289,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "SwingLeftZ",
+        "dir": "L",
+        "count": 4,
+        "deg": 88.6905,
+        "total": 354.76,
+        "color": "#a1f7b6",
+        "comment": "Looked pretty good at 410 steps though this was a much earlier visual test.",
+        "instructions": "Swing + notched left. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=8444",
+        "method": "ref",
+        "self": {
+          "count": 4,
+          "laps": 0,
+          "final": 354.762171
+        },
+        "measure": {
+          "steps": 4,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 26
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "BowAimZBB",
+        "dir": "L",
+        "count": 1060,
+        "deg": 0.3395,
+        "total": 359.91,
+        "color": "#ffb02e",
+        "comment": "Performing a STU or a STD before the BowAimZBB appears to give similar results so I will skip adding those two movesets.\n\nNote: Redid this circle fully due to inaccuracy (failed one single step). Took 1060 steps with 5 ZPauseRBowAimBB to get 360 accurately.",
+        "instructions": "Hold Z the entire time. Aim the bow. B + B.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=18702",
+        "method": "ref",
+        "self": {
+          "count": 1062,
+          "laps": 1,
+          "final": 0.1242
+        },
+        "measure": {
+          "steps": 1060,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "ZPauseRBowAimBB",
+              "refSteps": 5
+            }
+          ]
+        },
+        "requires": [
+          "Bow"
+        ]
+      },
+      {
+        "name": "BowAimSTLZSlash",
+        "dir": "L",
+        "count": 87,
+        "deg": 4.1379,
+        "total": 360,
+        "color": "#5a8cff",
+        "comment": "Unsure if perfect or a tiny smidge shy of 360.",
+        "instructions": "Hold Z. Move the shield left until the camera stops. Aim with the bow. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=10250",
+        "method": "self",
+        "self": {
+          "count": 87,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Sword",
+          "Shield",
+          "Bow"
+        ]
+      },
+      {
+        "name": "BowAimUpZBB",
+        "dir": "L",
+        "count": 60,
+        "deg": 6,
+        "total": 360,
+        "color": "#3dffd8",
+        "comment": "Perfect!",
+        "instructions": "Move the camera all the way up. Aim the bow. Hold Z, then B and B. Let go of Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=9956",
+        "method": "self",
+        "self": {
+          "count": 60,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Bow"
+        ]
+      },
+      {
+        "name": "BowAimUpZSlash",
+        "dir": "L",
+        "count": 390,
+        "deg": 0.9231,
+        "total": 360,
+        "color": "#33c6ff",
+        "comment": "Ever so slightly past 360.",
+        "instructions": "Move the camera all the way up. Aim the bow. Hold Z, then Slash. Let go of Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=12414",
+        "method": "self",
+        "self": {
+          "count": 390,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Sword",
+          "Bow"
+        ]
+      },
+      {
+        "name": "BowAimDownZBB",
+        "dir": "L",
+        "count": 179,
+        "deg": 2.0118,
+        "total": 360.12,
+        "color": "#ff5ad1",
+        "comment": "Slight overshoot at 179.",
+        "instructions": "Move the camera all the way down. Aim the bow. Hold Z, then B and B. Let go of Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=10516",
+        "method": "self",
+        "self": {
+          "count": 179,
+          "laps": 1,
+          "final": 0.12
+        },
+        "requires": [
+          "Bow"
+        ]
+      },
+      {
+        "name": "BowAimDownZSlash",
+        "dir": "L",
+        "count": 1787,
+        "deg": 0.2015,
+        "total": 360,
+        "color": "#7dff5a",
+        "comment": "Between 1787 and 1788. A two hour journey that broke my fingers to get the inputs done as precisely as possible.",
+        "instructions": "Move the camera all the way down. Aim the bow. Hold Z, then Slash. Let go of Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=21378",
+        "method": "self",
+        "self": {
+          "count": 1787,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Sword",
+          "Bow"
+        ]
+      },
+      {
+        "name": "STL",
+        "dir": "L",
+        "count": 14,
+        "deg": 24.9911,
+        "total": 349.88,
+        "color": "#ffb02e",
+        "comment": "Shield Turn Left",
+        "instructions": "Hold Z. Move the shield left. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=8788",
+        "method": "ref",
+        "self": {
+          "count": 14,
+          "laps": 0,
+          "final": 349.927252
+        },
+        "measure": {
+          "steps": 14,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 50
+            },
+            {
+              "ref": "ZPauseRBowAimBB",
+              "refSteps": 3
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "HookAimPauseLHoldL",
+        "dir": "L",
+        "count": 36,
+        "deg": 9.9664,
+        "total": 358.79,
+        "color": "#c77dff",
+        "instructions": "Setup: Aim with the hookshot. Fire one shot to keep the cursor forward. Tap L/R to bring up the quick menu once. \n\nExecution: Pause. Hold ZR, R and CamLeft. Unpause. Let go of ZR and R but continue to hold CamLeft. The camera should move a bit more to the left before the hookshot fires. As the hookshot is firing let go of everything. Repeat.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=9753",
+        "method": "ref",
+        "self": {
+          "count": 36,
+          "laps": 0,
+          "final": 358.79127
+        },
+        "measure": {
+          "steps": 36,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 6
+            }
+          ]
+        },
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "SariaTurn",
+        "dir": "L",
+        "count": 2,
+        "deg": 141.5313,
+        "total": 283.06,
+        "color": "#e8ff3d",
+        "instructions": "Z. Ocarina. Play Saria's song. Skip her text. Wait for the camera to stop. Hookshot aim. Z Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=8017",
+        "method": "ref",
+        "self": {
+          "count": 2,
+          "laps": 0,
+          "final": 283.051403
+        },
+        "measure": {
+          "steps": 2,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "STL",
+              "refSteps": 3
+            },
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 9.75
+            }
+          ]
+        },
+        "requires": [
+          "Ocarina",
+          "Other"
+        ],
+        "requiresOther": "Hookshot or Bow"
+      },
+      {
+        "name": "STLU",
+        "dir": "L",
+        "count": 14,
+        "deg": 24.8077,
+        "total": 347.31,
+        "color": "#26d962",
+        "comment": "Shield Turn LeftUp",
+        "instructions": "Hold Z. Move the shield upleft. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=9064",
+        "method": "ref",
+        "self": {
+          "count": 14,
+          "laps": 0,
+          "final": 347.308338
+        },
+        "measure": {
+          "steps": 14,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 63
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "STLD",
+        "dir": "L",
+        "count": 14,
+        "deg": 24.5703,
+        "total": 343.98,
+        "color": "#ff5ad1",
+        "comment": "Shield Turn LeftDown",
+        "instructions": "Hold Z. Move the shield downleft. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=9380",
+        "method": "ref",
+        "self": {
+          "count": 14,
+          "laps": 0,
+          "final": 343.984331
+        },
+        "measure": {
+          "steps": 14,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 79.5
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "ZPauseLeftSlash",
+        "dir": "L",
+        "count": 202,
+        "deg": 1.7802,
+        "total": 359.6,
+        "color": "#3dffd8",
+        "instructions": "Hold Z the entire time. Pause. Hold CamLeft and R. Unpause. Let go of CamLeft and then R. Slash. Repeat.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=11367",
+        "method": "ref",
+        "self": {
+          "count": 202,
+          "laps": 0,
+          "final": 359.59709
+        },
+        "measure": {
+          "steps": 202,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 2
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "OcarinaWaitTurn",
+        "dir": "L",
+        "count": 2,
+        "deg": 174.8125,
+        "total": 349.63,
+        "color": "#f471a8",
+        "instructions": "Pull out the Ocarina. Wait for the camera to pan fully until it stops. Cancel. Hookshot aim. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=7329",
+        "method": "ref",
+        "self": {
+          "count": 2,
+          "laps": 0,
+          "final": 349.62507
+        },
+        "measure": {
+          "steps": 2,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 51.5
+            }
+          ]
+        },
+        "requires": [
+          "Ocarina",
+          "Other"
+        ],
+        "requiresOther": "Hookshot or Bow"
+      },
+      {
+        "name": "FaroreTurn",
+        "dir": "L",
+        "count": 1,
+        "deg": 201.1894,
+        "total": 201.19,
+        "color": "#00ff00",
+        "instructions": "Cast Farore's Wind. Cancel. Hookshot aim. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=7090",
+        "method": "ref",
+        "self": {
+          "count": 1,
+          "laps": 0,
+          "final": 201.16716
+        },
+        "measure": {
+          "steps": 1,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "STL",
+              "refSteps": 6
+            },
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 44
+            }
+          ]
+        },
+        "requires": [
+          "Farore's Wind",
+          "Other"
+        ],
+        "requiresOther": "Hookshot or Bow"
+      },
+      {
+        "name": "TripleAngle_LDU",
+        "dir": "L",
+        "count": 397,
+        "deg": 0.9078,
+        "total": 360.4,
+        "color": "#5a8cff",
+        "comment": "Slight overshoot.",
+        "instructions": "Slash left. Slash down. Slash up. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=14065",
+        "method": "self",
+        "self": {
+          "count": 397,
+          "laps": 1,
+          "final": 0.4
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "STR",
+        "dir": "R",
+        "count": 15,
+        "deg": 24.9804,
+        "total": 374.71,
+        "color": "#5a8cff",
+        "comment": "Shield Turn Right",
+        "instructions": "Hold Z. Move the shield right. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=33039",
+        "method": "ref",
+        "self": {
+          "count": 15,
+          "laps": 1,
+          "final": 14.706212
+        },
+        "measure": {
+          "steps": 15,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 73
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "BowAimSTRZBB",
+        "dir": "R",
+        "count": 101,
+        "deg": 3.5903,
+        "total": 362.62,
+        "color": "#c77dff",
+        "instructions": "Holding Z. Move shield right. Aim the bow. B + B.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=34555",
+        "method": "ref",
+        "self": {
+          "count": 101,
+          "laps": 1,
+          "final": 2.618914
+        },
+        "measure": {
+          "steps": 101,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 13
+            }
+          ]
+        },
+        "requires": [
+          "Shield",
+          "Bow"
+        ]
+      },
+      {
+        "name": "STRU",
+        "dir": "R",
+        "count": 15,
+        "deg": 24.8058,
+        "total": 372.09,
+        "color": "#ff3b6b",
+        "comment": "Shield Turn RightUp",
+        "instructions": "Hold Z. Move the shield upright. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=33377",
+        "method": "ref",
+        "self": {
+          "count": 15,
+          "laps": 1,
+          "final": 12.087297
+        },
+        "measure": {
+          "steps": 15,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 60
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "STRD",
+        "dir": "R",
+        "count": 15,
+        "deg": 24.5641,
+        "total": 368.46,
+        "color": "#f0a8c6",
+        "comment": "Shield Turn RightDown",
+        "instructions": "Hold Z. Move the shield downright. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=33657",
+        "method": "ref",
+        "self": {
+          "count": 15,
+          "laps": 1,
+          "final": 8.461108
+        },
+        "measure": {
+          "steps": 15,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 42
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "SwingRightZ",
+        "dir": "R",
+        "count": 5,
+        "deg": 88.6869,
+        "total": 443.43,
+        "color": "#e4f0a8",
+        "comment": "Went a tiny bit past 360 going backward.",
+        "instructions": "Slash right. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=32574",
+        "method": "ref",
+        "self": {
+          "count": 5,
+          "laps": 1,
+          "final": 83.445519
+        },
+        "measure": {
+          "steps": 5,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "STL",
+              "refSteps": 3
+            },
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 42
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "HookAimPauseRHoldR",
+        "dir": "R",
+        "count": 37,
+        "deg": 9.9639,
+        "total": 368.66,
+        "color": "#99ffff",
+        "instructions": "Setup: Aim with the hookshot. Fire one shot to keep the cursor forward. Tap L/R to bring up the quick menu once. \n\nExecution: Pause. Hold ZR, R and CamRight. Unpause. Let go of ZR and R but continue to hold CamRight. The camera should move a bit more to the right before the hookshot fires. As the hookshot is firing let go of everything. Repeat.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=33871",
+        "method": "ref",
+        "self": {
+          "count": 37,
+          "laps": 1,
+          "final": 8.662563
+        },
+        "measure": {
+          "steps": 37,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 43
+            }
+          ]
+        },
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "TripleAngle_RDU",
+        "dir": "R",
+        "count": 396,
+        "deg": 0.9096,
+        "total": 360.2,
+        "color": "#ff5500",
+        "instructions": "Slash right. Slash down. Slash up. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=35983",
+        "method": "ref",
+        "self": {
+          "count": 396,
+          "laps": 1,
+          "final": 0.201455
+        },
+        "measure": {
+          "steps": 396,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 1
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "HookAimPauseR",
+        "dir": "R",
+        "count": 289,
+        "deg": 1.2457,
+        "total": 360,
+        "color": "#39c680",
+        "instructions": "Setup: Fire the hookshot once to keep the scope in front. Tap L/R once to bring up the quick menu.\n\nExecution: Pause. Hold R and CamRight. Unpause. Let go of CamRight then R. Repeat.\n\nAppeared to do a perfect 360.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=35495",
+        "method": "self",
+        "self": {
+          "count": 289,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Hookshot"
+        ]
+      },
+      {
+        "name": "ZPauseRightSlash",
+        "dir": "R",
+        "count": 203,
+        "deg": 1.7794,
+        "total": 361.21,
+        "color": "#ff7a45",
+        "comment": "Tested this with a full rotation (twice) and came out exactly the same (203 - 6 BowAimDownZSlash). Then tested this with only one step then using BowAimZBB, turned into (1 - 6 BowAimZBB). The issue is the full rotation comes out at 1.779 but the single test comes out as 2.0346. Which one is right?!?!\n\nEdit: After conducting multiple tests with varying BowAimZBB values (1, 2, 3, 4, 5), then using ZPauseRBowAimBB to finish each backtrack, the first BowAimZBB step turned the full ~0.34°, but every step after it turned only ~0.30°. Step sizes appear to change depending on where the camera is pointing, so short tests near 0° don't match the full-rotation average. The full-rotation value (1.7794°) is correct, and the single-step 2.0346° came from the shorter BowAimZBB steps.",
+        "instructions": "Holding Z. Pause buffer right. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=34953",
+        "method": "ref",
+        "self": {
+          "count": 203,
+          "laps": 1,
+          "final": 1.20873
+        },
+        "measure": {
+          "steps": 203,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 6
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield"
+        ]
+      },
+      {
+        "name": "SwingLeftUpZ",
+        "dir": "L",
+        "count": 8,
+        "deg": 43.892,
+        "total": 351.14,
+        "color": "#f4717c",
+        "comment": "Slight overshoot.",
+        "instructions": "Swing + notched upleft. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=8577",
+        "method": "ref",
+        "self": {
+          "count": 8,
+          "laps": 0,
+          "final": 351.135982
+        },
+        "measure": {
+          "steps": 8,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 44
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "SwingLeftDownZ",
+        "dir": "L",
+        "count": 2,
+        "deg": 134.4552,
+        "total": 268.91,
+        "color": "#aaff00",
+        "instructions": "Swing + notched downleft. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=8119",
+        "method": "ref",
+        "self": {
+          "count": 2,
+          "laps": 0,
+          "final": 268.899193
+        },
+        "measure": {
+          "steps": 2,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "STL",
+              "refSteps": 3
+            },
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 80
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "SwingRightUpZ",
+        "dir": "R",
+        "count": 9,
+        "deg": 44.0974,
+        "total": 396.88,
+        "color": "#ffbb99",
+        "instructions": "Slash upright. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=32778",
+        "method": "ref",
+        "self": {
+          "count": 9,
+          "laps": 1,
+          "final": 36.880646
+        },
+        "measure": {
+          "steps": 9,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "STL",
+              "refSteps": 1
+            },
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 59
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "SwingRightDownZ",
+        "dir": "R",
+        "count": 3,
+        "deg": 133.8368,
+        "total": 401.51,
+        "color": "#a8aef0",
+        "comment": "Slight overshoot.",
+        "instructions": "Slash downright. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=32197",
+        "method": "ref",
+        "self": {
+          "count": 3,
+          "laps": 1,
+          "final": 41.51411
+        },
+        "measure": {
+          "steps": 3,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "STL",
+              "refSteps": 1
+            },
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 82
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "DoubleAngle_RU",
+        "dir": "R",
+        "count": 418,
+        "deg": 0.8617,
+        "total": 360.2,
+        "color": "#90d161",
+        "comment": "Slight overshoot.",
+        "instructions": "Slash right. Slash up. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=38158",
+        "method": "ref",
+        "self": {
+          "count": 418,
+          "laps": 1,
+          "final": 0
+        },
+        "measure": {
+          "steps": 418,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 1
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "DoubleAngle_LU",
+        "dir": "L",
+        "count": 419,
+        "deg": 0.8592,
+        "total": 360,
+        "color": "#c6ba39",
+        "instructions": "Slash left. Slash up. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=15436",
+        "method": "self",
+        "self": {
+          "count": 419,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "DoubleAngle_URU",
+        "dir": "R",
+        "count": 411,
+        "deg": 0.8769,
+        "total": 360.4,
+        "color": "#f7a1f7",
+        "comment": "May be inconsistent because of how hard it is to chain the diagonals correctly. Overall similar to DoubleAngle_RU, but much harder to perform multiple times.",
+        "instructions": "Slash upright. Slash up. Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=37153",
+        "method": "ref",
+        "self": {
+          "count": 411,
+          "laps": 1,
+          "final": 0.40291
+        },
+        "measure": {
+          "steps": 411,
+          "laps": 1,
+          "past": true,
+          "refs": [
+            {
+              "ref": "BowAimDownZSlash",
+              "refSteps": 2
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Notched_Controller"
+        ]
+      },
+      {
+        "name": "ZPauseRBowAimSlash",
+        "dir": "R",
+        "count": 1223,
+        "deg": 0.2943,
+        "total": 359.91,
+        "color": "#ff00ff",
+        "comment": "Test redone for accuracy.",
+        "instructions": "Holding Z. Pause buffer right. Aim the bow. Slash.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=39066",
+        "method": "ref",
+        "self": {
+          "count": 1223,
+          "laps": 0,
+          "final": 359.913462
+        },
+        "measure": {
+          "steps": 1223,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "ZPauseRBowAimBB",
+              "refSteps": 5
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Shield",
+          "Bow"
+        ]
+      },
+      {
+        "name": "ZPauseRBowAimBB",
+        "dir": "L",
+        "count": 20800,
+        "deg": 0.0173,
+        "total": 360,
+        "color": "#def471",
+        "comment": "Perceived. 1600 through 1700 steps appeared to go 1/12 of the way to a 360. It would take HOURS to complete manually. Assuming 20800 total steps until we get an exact direct degree input for this. \n\nAlso, yes, this starts with a ZPauseR, but if the bow aim B+B is done right afterwards, it actually goes left of where you started from, becoming the smallest changing degree measurement that goes left.",
+        "instructions": "Hold Z the entire time. Pause buffer one CamRight. Aim the bow. B + B.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=29011",
+        "method": "self",
+        "self": {
+          "count": 20800,
+          "laps": 1,
+          "final": 0
+        },
+        "requires": [
+          "Shield",
+          "Bow"
+        ]
+      },
+      {
+        "name": "UnZBowAimSlashZ",
+        "dir": "L",
+        "count": 1059,
+        "deg": 0.3399,
+        "total": 359.97,
+        "color": "#5a8cff",
+        "comment": "Interesting that it's off by a slight amount compared to the other moveset. Might be camera jank related.",
+        "instructions": "Aim the bow. Slash. Tap Z.",
+        "link": "https://youtu.be/n1ury3vlf6Q?t=16284",
+        "method": "ref",
+        "self": {
+          "count": 1059,
+          "laps": 0,
+          "final": 359.965385
+        },
+        "measure": {
+          "steps": 1059,
+          "laps": 1,
+          "past": false,
+          "refs": [
+            {
+              "ref": "ZPauseRBowAimBB",
+              "refSteps": 2
+            }
+          ]
+        },
+        "requires": [
+          "Sword",
+          "Bow"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>OoTR Normalized Movesets</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside>
+            <div class="titlebar">
+                <div class="apptitle">
+                    <h1>OoTR Normalized Movesets</h1>
+                    <div class="appversion">
+                        <span id="appVersion">Last updated: 2026-12-26</span> ·
+                        <button id="aboutBtn" class="linkbtn" title="About this app and what the measurements found">
+                            About
+                        </button>
+                    </div>
+                </div>
+                <div class="titlebtns">
+                    <button id="menuBtn" class="menubtn" title="Settings" aria-label="Settings" aria-haspopup="true"
+                        aria-expanded="false">
+                        ⋯
+                    </button>
+                    <button id="asideBtn" class="menubtn asidebtn" title="Hide the side panel"
+                        aria-label="Hide the side panel" aria-expanded="true">
+                        «
+                    </button>
+                </div>
+                <div id="menu" class="menu hidden" role="dialog" aria-label="Settings">
+                    <div id="zoomSection">
+                        <label>Zoom</label>
+                        <div class="row" id="zoom">
+                            <button data-z="fit">Fit</button>
+                            <button data-z="width">Width</button>
+                            <button data-z="rings" class="only-angle" title="Fit the rings around the medallion">
+                                Rings
+                            </button>
+                            <button data-z="1">100%</button>
+                        </div>
+                    </div>
+                    <div class="menusec plotopts only-straight">
+                        <details class="menufold" id="sPointBox">
+                            <summary>Point settings</summary>
+                            <div class="foldbody">
+                                <label class="check"><input type="checkbox" id="numbers" /> Show point numbers</label>
+                                <label class="check"><input type="checkbox" id="pathLines" /> Show dotted path
+                                    lines</label>
+                                <label class="check"><input type="checkbox" id="endTicks" /> Show end-point ticks across
+                                    lanes</label>
+                                <label class="check"
+                                    title="Movesets with exactly the same points and distance share one lane, each point split into their colors"><input
+                                        type="checkbox" id="sCombine" /> Combine identical movesets (split-color
+                                    points)</label>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="sLegendBox">
+                            <summary>Legend settings</summary>
+                            <div class="foldbody">
+                                <label class="check"><input type="checkbox" id="sLegend" checked /> Show legend</label>
+                                <div class="mhint">Columns</div>
+                                <label class="check subopt"><input type="checkbox" id="sLegPts" checked />
+                                    Points</label>
+                                <label class="check subopt"><input type="checkbox" id="sLegStep" checked /> Px per
+                                    step</label>
+                                <label class="check subopt"><input type="checkbox" id="sLegEnd" checked /> End distance
+                                    (px)</label>
+                                <label class="check subopt"><input type="checkbox" id="sLegPct" /> % of the end
+                                    goal</label>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="sAnimBox">
+                            <summary>Animate</summary>
+                            <div class="foldbody">
+                                <div class="animsec">
+                                    <div class="inline sizeline">
+                                        <label for="sAnSpeed">Speed</label>
+                                        <input type="range" id="sAnSpeed" min="1" max="60" step="1" value="10" />
+                                        <span id="sAnSpeedVal" class="unit">10/s</span>
+                                    </div>
+                                    <div class="inline sizeline">
+                                        <label for="sAnProgress">Step</label>
+                                        <input type="range" id="sAnProgress" min="0" max="1" step="1" value="0" />
+                                        <span id="sAnProgressVal" class="unit anprog">–</span>
+                                    </div>
+                                    <div class="row anbtns">
+                                        <button id="sAnPlay"
+                                            title="Plot point 1 of every shown moveset, then point 2, … up to each moveset's end point">
+                                            ▶ Play
+                                        </button>
+                                        <button id="sAnPause" title="Pause where it is">❚❚ Pause</button>
+                                        <button id="sAnStop" title="End the animation and show the normal plot">
+                                            ■ Stop
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="sBgBox">
+                            <summary>Background settings</summary>
+                            <div class="foldbody">
+                                <label class="check"><input type="checkbox" id="bgImage" checked /> Show background
+                                    image</label>
+                                <div class="inline sizeline" id="sBgOpacityRow">
+                                    <label for="sBgOpacity">Opacity</label>
+                                    <input type="range" id="sBgOpacity" min="0" max="100" step="5" value="25" />
+                                    <span id="sBgOpacityVal" class="unit">25%</span>
+                                    <button id="sBgOpacityReset" title="Back to the default (25%)">Reset</button>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="menusec only-straight menudisplay">
+                        <label class="check"><input type="checkbox" id="laneNames" checked /> Show moveset names</label>
+                    </div>
+                    <div class="menusec plotopts only-angle" id="plotOpts">
+                        <div class="menusep"></div>
+                        <div>
+                            <label>Rings</label>
+                            <div class="row" id="aLayout">
+                                <button data-l="own" title="Each moveset on its own ring, stepping outward">
+                                    Own rings
+                                </button>
+                                <button data-l="shared" title="All movesets on one ring (they may overlap)">
+                                    Shared ring
+                                </button>
+                            </div>
+                        </div>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="pointBox">
+                            <summary>Point settings</summary>
+                            <div class="foldbody">
+                                <div class="inline sizeline">
+                                    <label for="aDotSize">Point size</label>
+                                    <input type="range" id="aDotSize" min="10" max="150" step="5" value="100" />
+                                    <span id="aDotSizeVal" class="unit">100%</span>
+                                    <button id="aDotSizeReset" title="Back to the normal size (100%)">Reset</button>
+                                </div>
+                                <div class="inline sizeline">
+                                    <label for="aSpacing" title="How far the rings of points sit from the centre">Point
+                                        spacing</label>
+                                    <input type="range" id="aSpacing" min="15" max="120" step="5" value="100" />
+                                    <span id="aSpacingVal" class="unit">100%</span>
+                                    <button id="aSpacingReset" title="Back to the normal spacing (100%)">
+                                        Reset
+                                    </button>
+                                </div>
+                                <label class="check"><input type="checkbox" id="aSpiral" /> Spiral laps (each lap steps
+                                    outward)</label>
+                                <label class="check"><input type="checkbox" id="aPath" /> Show dotted path lines</label>
+                                <label class="check"><input type="checkbox" id="aNumbers" /> Show step numbers</label>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="limitsBox">
+                            <summary>Plotting limits</summary>
+                            <div class="foldbody">
+                                <div class="lapline">
+                                    <label class="check"><input type="checkbox" id="aOneLap" /> Plot only one
+                                        rotation</label>
+                                    <label class="lapmargin" id="aLapMarginRow"><span class="lmhead">Error Margin</span>
+                                        <span class="lmbox"><input type="number" id="aLapMargin" class="tiny" min="0"
+                                                step="any" value="0.12"
+                                                aria-label="Error margin in degrees: a step this far past 360° still counts as one rotation"
+                                                title="A step landing this many degrees past 360° still counts as one full rotation" />°</span></label>
+                                </div>
+                                <div class="stepsplot" id="aStepsRow">
+                                    <div class="stepshead">
+                                        <label for="aSteps">Steps to plot:</label>
+                                        <span id="aStepsVal"></span>
+                                    </div>
+                                    <div class="inline sizeline">
+                                        <input type="range" id="aSteps" min="0" max="500" step="1" value="0"
+                                            title="0 = each moveset plots its own number of points" />
+                                        <label class="stepsmax" title="Capped at 2000">Max
+                                            <input type="number" id="aStepsMax" min="1" max="2000" step="1" value="500"
+                                                title="Capped at 2000" /></label>
+                                    </div>
+                                </div>
+                                <label class="check" id="aOverlapRow"><input type="checkbox" id="aOverlap" /> Stop at
+                                    self-overlap within
+                                    <input type="number" id="aOverlapPx" class="tiny" min="0" step="any" value="4"
+                                        aria-label="Overlap distance in px" />
+                                    px</label>
+                                <label class="check"
+                                    title="Movesets with more points than this are drawn as a solid ring with a few marker points (90°, 180°, 270°, every 1000th step and the last), so they stay quick to draw; the legend notes it"><input
+                                        type="checkbox" id="aThin" /> Draw movesets over
+                                    <input type="number" id="aThinCap" class="tiny" min="10" max="5000" step="1"
+                                        value="1500"
+                                        aria-label="Point count above which a moveset is drawn as a solid ring" />
+                                    points as a solid ring</label>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="legendBox">
+                            <summary>Legend settings</summary>
+                            <div class="foldbody">
+                                <label class="check"><input type="checkbox" id="aLegend" checked /> Show legend</label>
+                                <label class="check"
+                                    title="The End° column in the legend: where the last plotted step lands"><input
+                                        type="checkbox" id="aEnd" autocomplete="off" /> Show End°</label>
+                                <label class="check"
+                                    title="With Both listed: the left movesets in a legend at the top left, the right ones in a legend at the top right"><input
+                                        type="checkbox" id="aSplit" /> Split legends for both</label>
+                                <label class="check"><input type="checkbox" id="aQuarters" checked /> Mark 90° angles
+                                    within
+                                    <input type="number" id="aQuarterTol" class="tiny" min="0" step="any" value="0.5"
+                                        aria-label="Tolerance in degrees for landing on 90°, 180°, 270° and 360°" />
+                                    °</label>
+                                <label class="check subopt" id="aInexactRow"><input type="checkbox" id="aInexact"
+                                        checked /> Mark inexact angles with
+                                    *</label>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="animBox">
+                            <summary>Animate</summary>
+                            <div class="foldbody">
+                                <div class="animsec" id="animSec">
+                                    <label class="check" title="Every moveset plots step 1, then step 2, …"><input
+                                            type="radio" name="anMode" id="anModeStep" value="step" checked />
+                                        Step by step</label>
+                                    <label class="check subopt" id="anEndLapRow"><input type="radio" name="anEnd"
+                                            id="anEndLap" value="lap" checked /> Plot
+                                        only one rotation</label>
+                                    <label class="check subopt" id="anEndMaxRow"><input type="radio" name="anEnd"
+                                            id="anEndMax" value="max" /> Up to
+                                        <input type="number" id="anMax" class="tiny" min="1" max="2000" step="1"
+                                            value="360" title="Capped at 2000" aria-label="Steps to animate up to" />
+                                        steps</label>
+                                    <label class="check"
+                                        title="All movesets sweep around together, 1° at a time, and reach 360° at the same moment: each shows the steps that have landed by then"><input
+                                            type="radio" name="anMode" id="anModeRot" value="rot" /> Same
+                                        rotation progress</label>
+                                    <div class="inline sizeline">
+                                        <label for="anSpeed">Speed</label>
+                                        <input type="range" id="anSpeed" min="1" max="60" step="1" value="10" />
+                                        <span id="anSpeedVal" class="unit">10/s</span>
+                                    </div>
+                                    <div class="inline sizeline">
+                                        <label for="anProgress" id="anProgressLabel">Step</label>
+                                        <input type="range" id="anProgress" min="0" max="1" step="1" value="0" />
+                                        <span id="anProgressVal" class="unit anprog">–</span>
+                                    </div>
+                                    <div class="row anbtns">
+                                        <button id="anPlay" title="Plot step 1 of every shown moveset, then step 2, …">
+                                            ▶ Play
+                                        </button>
+                                        <button id="anPause" title="Pause where it is">❚❚ Pause</button>
+                                        <button id="anStop" title="End the animation and show the normal plot">
+                                            ■ Stop
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                        <div class="menusep"></div>
+                        <details class="menufold" id="bgBox">
+                            <summary>Background settings</summary>
+                            <div class="foldbody">
+                                <label class="check"><input type="checkbox" id="aBg" checked /> Show background
+                                    image</label>
+                                <div class="inline sizeline" id="aBgOpacityRow">
+                                    <label for="aBgOpacity">Opacity</label>
+                                    <input type="range" id="aBgOpacity" min="0" max="100" step="5" value="25" />
+                                    <span id="aBgOpacityVal" class="unit">25%</span>
+                                    <button id="aBgOpacityReset" title="Back to the default (25%)">Reset</button>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="menusec only-angle menudisplay">
+                        <label class="check"><input type="checkbox" id="aNames" checked /> Show moveset names</label>
+                        <label class="check"><input type="checkbox" id="aCenter" /> Show center marker</label>
+                    </div>
+                    <div class="menusec menuexport">
+                        <button id="sInitBtn" class="only-straight" title="End goal (finish line)">
+                            Initial settings…
+                        </button>
+                        <button id="initBtn" class="only-angle" title="0° (start) direction and the target spoke">
+                            Initial settings…
+                        </button>
+                        <button id="exportImgBtn" title="Save the view on the right as a PNG image">
+                            Export as image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <dialog id="sInitDialog" class="imgdialog" aria-labelledby="sInitDialogTitle">
+                <h2 id="sInitDialogTitle">Initial settings</h2>
+                <button id="sInitX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <div class="plotopts initbody">
+                    <div>
+                        <label>End goal (finish line)</label>
+                        <div class="row goalrow">
+                            <input type="text" id="goalName" aria-label="End goal name" placeholder="Name" />
+                            <input type="number" id="goalDist" aria-label="End goal distance in px" min="1" step="any"
+                                placeholder="px" />
+                        </div>
+                    </div>
+                    <label class="check"><input type="checkbox" id="finishLine" /> Show finish line</label>
+                </div>
+                <div class="resetrow">
+                    <button class="danger resetapp">Reset entire app to default</button>
+                </div>
+            </dialog>
+
+            <dialog id="initDialog" class="imgdialog" aria-labelledby="initDialogTitle">
+                <h2 id="initDialogTitle">Initial settings</h2>
+                <button id="initX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <div class="plotopts initbody">
+                    <h3 class="menuhead nosep">Start</h3>
+                    <div>
+                        <label>0° direction</label>
+                        <div class="row" id="aZero">
+                            <button data-z="0" title="0° straight up, toward the end goal">Up</button>
+                            <button data-z="90">Right</button>
+                            <button data-z="180">Down</button>
+                            <button data-z="270">Left</button>
+                        </div>
+                        <div class="inline zeroline">
+                            <input type="number" id="aZeroDeg" min="0" max="360" step="any"
+                                aria-label="0° direction in degrees, clockwise from straight up" />
+                            <span class="unit">° clockwise from up</span>
+                            <button id="aZeroPick" title="Click the view to set the 0° direction">
+                                Pick on view
+                            </button>
+                        </div>
+                    </div>
+                    <label class="check" title="The white line (with its 0° label) where the start direction is"><input
+                            type="checkbox" id="aStartLine" checked /> Show starting line</label>
+                    <h3 class="menuhead">Target</h3>
+                    <label class="check"><input type="checkbox" id="aTarget" /> Show target spoke</label>
+                    <div>
+                        <label>Name, angle and direction</label>
+                        <div class="row goalrow">
+                            <input type="text" id="aTargetName" aria-label="Target name" placeholder="Name" />
+                            <input type="number" id="aTargetDeg" aria-label="Target angle in degrees" min="0" max="360"
+                                step="any" placeholder="°" />
+                            <select id="aTargetDir" aria-label="Target direction">
+                                <option value="L">Left</option>
+                                <option value="R" selected>Right</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="resetrow">
+                    <button class="danger resetapp">Reset entire app to default</button>
+                </div>
+            </dialog>
+
+            <dialog id="resetDialog" class="imgdialog" aria-labelledby="resetDialogTitle">
+                <h2 id="resetDialogTitle">Reset entire app</h2>
+                <button id="resetX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <p class="delmsg">Are you sure? This will delete all your movesets (Straight and Angle) and reset all
+                    your settings back to their original defaults.</p>
+                <p class="delmsg resetnote">Export JSON first if you want to keep a backup.</p>
+                <div class="row">
+                    <button id="resetCancel">Cancel</button>
+                    <button id="resetConfirm" class="danger">Reset</button>
+                </div>
+            </dialog>
+
+            <dialog id="reqDialog" class="imgdialog" aria-labelledby="reqDialogTitle">
+                <h2 id="reqDialogTitle">Filter by requirements</h2>
+                <button id="reqX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <p class="reqfhint">Show movesets I can do with:</p>
+                <div class="reqlist">
+                    <label class="check reqrow" title="Movesets whose requirements are None"><input type="checkbox"
+                            data-req="None" /> Nothing</label>
+                    <div class="reqsub" id="reqFilterMain"></div>
+                    <details class="reqmore" id="reqFilterMoreBox">
+                        <summary>More items</summary>
+                        <div class="reqsub" id="reqFilterMore"></div>
+                    </details>
+                </div>
+                <div class="row">
+                    <button id="reqReset" title="Show every moveset again">Reset</button>
+                    <button id="reqClose">Close</button>
+                </div>
+            </dialog>
+
+            <dialog id="delDialog" class="imgdialog" aria-labelledby="delDialogTitle">
+                <h2 id="delDialogTitle">Delete moveset</h2>
+                <button id="delX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <p class="delmsg">Are you sure you want to delete this moveset?</p>
+                <p class="delname" id="delName"></p>
+                <div class="row">
+                    <button id="delCancel">Cancel</button>
+                    <button id="delConfirm" class="danger">Confirm</button>
+                </div>
+            </dialog>
+
+            <dialog id="importDialog" class="imgdialog" aria-labelledby="importDialogTitle">
+                <h2 id="importDialogTitle">Import JSON</h2>
+                <button id="importX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <p class="delname" id="importName"></p>
+                <p class="delmsg" id="importFileCounts"></p>
+                <p class="delmsg" id="importYourCounts"></p>
+                <div class="imgchoices">
+                    <button id="importAdd" class="choice">
+                        <b>Add to my list</b>
+                        <span>Movesets with the same name are updated, the rest are added.</span>
+                    </button>
+                    <button id="importReplace" class="choice">
+                        <b>Replace my list</b>
+                        <span>Delete all my movesets (Straight and Angle) and use only the file's.</span>
+                    </button>
+                </div>
+                <div class="row">
+                    <button id="importCancel">Cancel</button>
+                </div>
+            </dialog>
+
+            <dialog id="aboutDialog" class="imgdialog about" aria-labelledby="aboutDialogTitle">
+                <h2 id="aboutDialogTitle">About OoTR Normalized Movesets</h2>
+                <div class="aboutby">By Saver / CrystalSaver</div>
+                <button id="aboutX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <div class="aboutbody">
+                    <h3>Purpose</h3>
+                    <p>
+                        To document and map out known or newly discovered normalized movesets, in hopes of helping
+                        both the speedrunning and blindfolded gaming communities.
+                    </p>
+
+                    <h3>Normalized moveset?</h3>
+                    <p>
+                        A normalized moveset is any action that can be performed consistently given the same
+                        starting state and performing the same sequence of inputs that results in the same exact
+                        output every single time.
+                    </p>
+
+                    <h3>Goal</h3>
+                    <p>
+                        To help the community come up with normalized setups for new and old glitches/tricks by serving
+                        as a reference. Having a normalized setup helps to ensure the trick's accuracy for both
+                        speedrunners and non-speedrunners, and having a wider variety of different methods be known
+                        helps to finely tune those setups.
+                    </p>
+
+                    <h3>What the app does</h3>
+                    <p>
+                        It compares normalized movesets in the Temple of Time, each repeated the same way every
+                        time. There are two modes: Straight and Angle.
+                    </p>
+                    <p>
+                        <b>Straight</b> measures distance starting from the center of the bottom medallion up until
+                        the top of the carpet where Navi flies to the plaque. Each moveset is a lane of points, one
+                        per step: <em>Pts</em> is how many steps it took from start to end, and <em>Px/step</em> how
+                        far one step moves Link. This was measured using pixels based on the background image of the
+                        Temple of Time (it was the only measurement I had here, only having access to a regular Switch 2
+                        console).
+                    </p>
+                    <p>
+                        <b>Angle</b> measures how far each step turns the camera, left (L) or right (R). Each
+                        moveset is a ring of points around the medallion, one per step. Its degrees per step come
+                        from a full 360° rotation, or from reference movesets that finish the 360° exactly.
+                    </p>
+                    <p>
+                        Any movesets shown here are saved in this browser only (local storage). Use
+                        <em>Export JSON</em> to keep a backup.
+                    </p>
+
+                    <h3>What started this?</h3>
+                    <p>
+                        The wider OoTR community has voted on allowing Mido skip for glitchless. I tried it. For 15+
+                        hours. Because I only have the regular Switch 2 console and no access to any other means
+                        currently. As a blindfolded speedrunner with notes about OoTR normalized movesets, I thought
+                        "I really hope I could find an easy and normalized setup that could be used by any
+                        speedrunner, casual player, or blindfolded player. Then maybe we wouldn't absolutely despise
+                        this trick!" No, I did not find it, not with what current normalized moves I knew about.
+                        What if I listed what I knew and showed others...
+                    </p>
+
+                    <details class="aboutfold">
+                        <summary>The journey I went through</summary>
+                        <p>
+                            After settling at a set location (the Temple of Time, right after warping to it via Prelude
+                            of Light), I started going one-by-one through my notes and making a quick little video of
+                            how to perform each Straight (up) moveset. Then I worked on building a visual representation
+                            of the data (with the help of Claude Code). Once I was done, I kept messing around with various
+                            items and buttons and
+                            suddenly, I found a brand new normalized moveset! I thought, okay, I should probably make a
+                            video of
+                            this one as well and map it out. And suddenly, I found another! And another! And finally, I
+                            had a bunch of random movesets all nicely plotted to be compared against each other.
+                        </p>
+                        <p>
+                            Next I went after the normalized angle changes I found. But how can you really plot angle
+                            changes accurately? I could execute a moveset a few times and try to work backwards back to
+                            0°, but my tests were coming up with inconsistant data.
+                            How about a full 360° circle? Sure! That sounds reasonable and would plot a ton of points and
+                            get
+                            a pretty good average!
+                            ...Little did I know what that would
+                            actually mean for me in the end. Sure, I had some very simple angle changes and knew of some
+                            finer
+                            angle changes, and those did take a while to manually perform the 360° and map out correctly.
+                            But then, oh boy, then I started messing around. Again, just testing random items, random
+                            button combinations, actually hoping to find new movesets that I didn't know about. And when
+                            I found certain movesets that change the angle by an ever-so-small degree... wow what did I
+                            sign up for.
+                        </p>
+                        <p>
+                            Why didn't I just ask someone with access to a modded / emulated version to get the direct
+                            angle degrees? Because I wanted proof of concept videos of each normalized moveset using
+                            real hardware (I performed all tests on Cartridge v1.0.0). This would eliminate potential
+                            emulator issues or readings. Also, according to some of the analysis done, some angle changes
+                            may
+                            change depending on what object Link is facing! (I was repeating a variety of tests using
+                            different
+                            movesets, some right, then going back left, and found that all angle changes using the same
+                            moveset may
+                            not be a hardcoded static number. I am still very skyptical if this is true).
+                        </p>
+                        <p>
+                            I know someone out there will want to see how these movesets are performed (as a reference), on
+                            actual
+                            hardware, manually. They want to see someone crazy enough perform them to their completion
+                            in a full circle. Someone out there will want the actual data, will use the actual data, and
+                            I really hope that person will be happy and discover something great for the speedrunning or
+                            blindfolded community.
+                        </p>
+                    </details>
+
+                    <h3>Measurement findings</h3>
+                    <p>
+                        <b>Bow-aim movesets don't turn by a fixed amount.</b> How far a step turns depends on how
+                        far away the thing under the reticle is: the closer it is, the bigger the step.
+                    </p>
+                    <table class="abouttable">
+                        <thead>
+                            <tr>
+                                <th>BowAimZBB, reticle on…</th>
+                                <th>Per step</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A pillar right next to Link</td>
+                                <td>≈ 0.445°</td>
+                            </tr>
+                            <tr>
+                                <td>A far wall, from the same spot</td>
+                                <td>≈ 0.37°</td>
+                            </tr>
+                            <tr>
+                                <td>The end of the hall, at 0° from the start spot</td>
+                                <td>≈ 0.30°</td>
+                            </tr>
+                            <tr>
+                                <td>Full rotation from the start spot (average)</td>
+                                <td>0.3395°</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>
+                        A video of a full BowAimZBB rotation agrees: about 0.30° per step within 30° of 0°, about
+                        0.35–0.37° over the rest of the circle, and about 0.47° while the reticle sat on a nearby
+                        pillar. The likely reason is that the bow-aim camera swings toward the aiming direction
+                        while it zooms in, and from over Link's shoulder a near target needs a bigger correction
+                        than a far one.
+                    </p>
+                    <p><b>What it means for the numbers here:</b></p>
+                    <ul>
+                        <li>
+                            Degrees per step are full-rotation averages from the start spot. They are right for full
+                            turns, but a short run can turn more or less depending on what the reticle points at.
+                        </li>
+                        <li>
+                            Measure with full rotations, and finish with a fine moveset only for the small leftover.
+                        </li>
+                        <li>
+                            Movesets without a bow aim, such as ZPauseRightSlash, look unaffected, which makes them
+                            good yardsticks for tests like these.
+                        </li>
+                    </ul>
+                    <p class="aboutnote">Findings from tests in December 2026.</p>
+
+                    <h3>You scrolled all the way here?</h3>
+                    <p>
+                        In that case, thank you for taking your time to read (or skip) all of this, and I hope you
+                        have a wonderful day.
+                    </p>
+                </div>
+                <div class="row"><button id="aboutClose">Close</button></div>
+            </dialog>
+
+            <dialog id="imgDialog" class="imgdialog" aria-labelledby="imgDialogTitle">
+                <h2 id="imgDialogTitle">Export as image</h2>
+                <button id="imgX" class="dialogx" title="Close" aria-label="Close">
+                    <svg viewBox="0 0 12 12" aria-hidden="true">
+                        <path d="M2 2 L10 10 M10 2 L2 10" />
+                    </svg>
+                </button>
+                <div class="imgchoices">
+                    <button id="imgWhole" class="choice">
+                        <b>Whole image</b>
+                        <span id="imgWholeInfo"></span>
+                    </button>
+                    <button id="imgVisible" class="choice">
+                        <b>Visible part</b>
+                        <span id="imgVisibleInfo"></span>
+                    </button>
+                    <details class="menufold imgadv" id="imgAdv">
+                        <summary>Advanced</summary>
+                        <div class="foldbody">
+                            <button id="imgEach" class="choice">
+                                <b>Export multiple images</b>
+                                <span id="imgEachInfo"></span>
+                                <span>Will generate one image per moveset listed on the left, regardless if
+                                    selected</span>
+                            </button>
+                        </div>
+                    </details>
+                </div>
+                <div class="step" id="imgStatus"></div>
+                <div class="row"><button id="imgCancel">Cancel</button></div>
+            </dialog>
+
+            <div>
+                <label>Mode</label>
+                <div class="row modeswitch" id="modeSwitch">
+                    <button data-m="straight" title="Distances straight up the carpet">Straight</button>
+                    <button data-m="angle" title="Angles turned around the medallion">Angle</button>
+                </div>
+            </div>
+
+            <div id="viewPanel" class="card grow">
+                <div class="row only-angle" id="dirFilter">
+                    <button data-d="L" title="List only left (counterclockwise) movesets">Left</button>
+                    <button data-d="R" title="List only right (clockwise) movesets">Right</button>
+                    <button data-d="all" title="List left and right movesets">Both</button>
+                </div>
+                <div class="filterrow hidden" id="filterRow">
+                    <input type="text" id="filter" placeholder="Filter movesets…" autocomplete="off" spellcheck="false"
+                        aria-label="Filter movesets by name" />
+                    <button id="filterClose" class="icon" title="Clear and close the filter (Esc)"
+                        aria-label="Close filter">
+                        <svg viewBox="0 0 12 12" aria-hidden="true">
+                            <path d="M2 2 L10 10 M10 2 L2 10" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="countrow">
+                    <div class="count" id="shownCount"></div>
+                    <span class="countbtns">
+                        <button id="reqFilterBtn" class="icon" title="Filter movesets by requirements"
+                            aria-label="Filter movesets by requirements">
+                            <svg viewBox="0 0 14 14" aria-hidden="true">
+                                <path d="M1.8 2.5 H12.2 L8.3 7.2 V11.6 L5.7 10.2 V7.2 Z" />
+                            </svg>
+                        </button>
+                        <button id="filterBtn" class="icon" title="Filter movesets by name" aria-label="Filter movesets"
+                            aria-expanded="false">
+                            <svg viewBox="0 0 14 14" aria-hidden="true">
+                                <circle cx="6" cy="6" r="4.2" />
+                                <path d="M9.2 9.2 L12.5 12.5" />
+                            </svg>
+                        </button>
+                    </span>
+                </div>
+                <div class="colhead" id="colhead">
+                    <input type="checkbox" id="selectAll"
+                        title="Select / deselect all listed movesets (0-distance ones are skipped)"
+                        aria-label="Select or deselect all movesets" />
+                    <button class="sortbtn order-h" data-sort="manual" title="Your own order: drag rows to rearrange">
+                        ⇅ <span class="arrow"></span>
+                    </button>
+                    <button class="sortbtn name-h" data-sort="name" title="Sort by name">
+                        Name <span class="arrow"></span>
+                    </button>
+                    <button class="sortbtn dir-h only-angle" data-sort="dir" title="Sort by direction (Left / Right)">
+                        L/R<span class="arrow"></span>
+                    </button>
+                    <button class="sortbtn num-h" data-sort="count" title="Sort by number of points">
+                        Pts <span class="arrow"></span>
+                    </button>
+                    <button class="sortbtn num-h" data-sort="step" title="Sort by distance per execution (px)">
+                        <span class="lbl">Dist</span> <span class="arrow"></span>
+                    </button>
+                </div>
+                <ul class="list" id="list"></ul>
+                <button id="newBtn">+ New moveset</button>
+                <div class="row">
+                    <button id="importBtn" title="Add or update movesets (both modes) and settings from a .json file">
+                        Import JSON
+                    </button>
+                    <button id="exportBtn" title="Download the movesets and settings of both modes as one .json file">
+                        Export JSON
+                    </button>
+                </div>
+                <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+                <div class="step" id="ioStatus"></div>
+                <div class="step reminder hidden" id="ioReminder"></div>
+            </div>
+
+            <div id="editPanel" class="card editing hidden">
+                <div class="edithead">
+                    <h2 id="editTitle">New moveset</h2>
+                    <button type="button" id="closeEditBtn" class="dialogx editclose" title="Cancel (Esc)"
+                        aria-label="Cancel editing">
+                        <svg viewBox="0 0 12 12" aria-hidden="true">
+                            <path d="M2 2 L10 10 M10 2 L2 10" />
+                        </svg>
+                    </button>
+                </div>
+                <div>
+                    <label for="newName">Name</label>
+                    <div class="namerow">
+                        <input type="text" id="newName" placeholder="e.g. Backflip" />
+                        <button type="button" id="colorBtn" class="colorbtn" title="Color" aria-label="Moveset color"
+                            aria-haspopup="dialog" aria-expanded="false"></button>
+                        <!-- the color popup: opened by the circle beside the name -->
+                        <div class="colorpop hidden" id="colorPop" role="dialog" aria-label="Moveset color">
+                            <div class="colorrow">
+                                <span class="swatch big" id="newColorSwatch" title="More colors"><input type="color"
+                                        id="newColor" aria-label="Pick any color" /></span>
+                                <input type="text" id="newColorHex" maxlength="7" spellcheck="false" autocomplete="off"
+                                    placeholder="#rrggbb" title="Hex color, such as #33c6ff" aria-label="Hex color" />
+                            </div>
+                            <div class="palette" id="palette" role="group" aria-label="Preset colors"></div>
+                        </div>
+                    </div>
+                    <div class="colorwarn hidden" id="colorWarn">
+                        <span id="colorWarnText"></span>
+                        <button type="button" id="colorFree" title="Switch to a color no other moveset uses">
+                            Use a free color
+                        </button>
+                    </div>
+                </div>
+                <div class="only-angle">
+                    <label>Direction</label>
+                    <div class="row" id="dirPick">
+                        <button data-d="L" title="Counterclockwise">↺ Left</button>
+                        <button data-d="R" title="Clockwise">Right ↻</button>
+                    </div>
+                </div>
+                <div id="countSlot">
+                    <div id="countRow">
+                        <label for="newCount">Number of points</label>
+                        <input type="number" id="newCount" min="1" max="36000" step="1" placeholder="e.g. 8" />
+                    </div>
+                </div>
+                <div class="only-straight">
+                    <label for="newDist">Distance (px)</label>
+                    <div class="inputbtn">
+                        <input type="number" id="newDist" min="0" step="any" placeholder="type a distance in px" />
+                        <button id="sPickBtn" class="iconbtn" type="button"
+                            title="Pick the final stop by clicking on the line"
+                            aria-label="Pick the final stop by clicking on the line" aria-pressed="false">
+                            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                                <circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                                <path d="M10 1.5 V6 M10 14 V18.5 M1.5 10 H6 M14 10 H18.5" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button id="naviBtn" class="iconbtn" type="button">
+                            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                                <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                                <circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                                <circle cx="10" cy="10" r="1.8" fill="currentColor" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="method only-angle">
+                    <details class="measure" id="selfBox">
+                        <summary>
+                            <span class="mtitle">Measure with only this moveset</span><label class="usepick"
+                                title="Use this method to set the degrees per step"><input type="checkbox"
+                                    id="useSelf" /> Use this method</label>
+                        </summary>
+                        <div id="selfBody"></div>
+                        <div class="mfield">
+                            <label for="aLaps">Full rotations before the final point</label>
+                            <input type="number" id="aLaps" min="0" step="1" value="1" />
+                        </div>
+                        <div class="mfield">
+                            <label for="aFinal">Final point (°)</label>
+                            <div class="inputbtn">
+                                <input type="number" id="aFinal" min="0" max="360" step="any"
+                                    placeholder="click around the circle or type 0–360" />
+                                <button id="targetBtn" class="iconbtn" type="button">
+                                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                                        <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor"
+                                            stroke-width="1.6" />
+                                        <circle cx="10" cy="10" r="5" fill="none" stroke="currentColor"
+                                            stroke-width="1.6" />
+                                        <circle cx="10" cy="10" r="1.8" fill="currentColor" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="mhint">Click around the circle to set or move it.</div>
+                        </div>
+                        <div class="step" id="selfResult"></div>
+                    </details>
+                </div>
+                <div class="method only-angle">
+                    <details class="measure" id="measureBox">
+                        <summary>
+                            <span class="mtitle">Measure with reference movesets</span><label class="usepick"
+                                title="Use this method to set the degrees per step"><input type="checkbox"
+                                    id="useRef" /> Use this method</label>
+                        </summary>
+                        <div class="mline">
+                            <input type="number" id="mSteps" min="1" step="1" aria-label="Steps taken" />
+                            <span>steps landed</span>
+                            <select id="mSide" aria-label="Before or after the full rotation">
+                                <option value="short" selected>before</option>
+                                <option value="past">after</option>
+                            </select>
+                            <input type="number" id="mLaps" min="1" step="1" value="1" aria-label="Full rotations" />
+                            <span>× 360°</span>
+                        </div>
+                        <div id="mRefs"></div>
+                        <button type="button" id="mAddRef" class="maddref"
+                            title="Measure with another reference moveset too">
+                            + Add reference moveset
+                        </button>
+                        <div class="step" id="mResult"></div>
+                    </details>
+                </div>
+                <div class="method only-angle">
+                    <details class="measure" id="backBox">
+                        <summary>
+                            <span class="mtitle">Measure one step back to 0°</span><label class="usepick"
+                                title="Use this method to set the degrees per step"><input type="checkbox"
+                                    id="useBack" /> Use this method</label>
+                        </summary>
+                        <div class="mline">
+                            <input type="number" id="bSteps" min="1" step="1" value="1"
+                                aria-label="Steps forward with this moveset" />
+                            <span>step(s) forward, then back to 0° with</span>
+                        </div>
+                        <div id="bRefs"></div>
+                        <button type="button" id="bAddRef" class="maddref"
+                            title="Go back with another reference moveset too">
+                            + Add reference moveset
+                        </button>
+                        <div class="step" id="bResult"></div>
+                    </details>
+                </div>
+                <div class="method only-angle">
+                    <details class="measure" id="directBox">
+                        <summary>
+                            <span class="mtitle">Direct degree entry</span><label class="usepick"
+                                title="Use this method to set the degrees per step"><input type="checkbox"
+                                    id="useDirect" /> Use this method</label>
+                        </summary>
+                        <div class="mfield">
+                            <label for="aDirectDeg">Degrees per step</label>
+                            <input type="number" id="aDirectDeg" min="0.01" max="360" step="any" placeholder="e.g. 6" />
+                        </div>
+                        <div class="step" id="directInfo"></div>
+                    </details>
+                </div>
+                <details class="deps only-angle hidden" id="depBox">
+                    <summary id="depSummary"></summary>
+                    <div class="deplist" id="depList"></div>
+                </details>
+                <div>
+                    <label>Requirements</label>
+                    <div class="method">
+                        <details class="measure" id="reqBox">
+                            <summary><span class="mtitle" id="reqSummary">None</span></summary>
+                            <div class="reqlist">
+                                <label class="check"><input type="checkbox" data-req="None" /> None</label>
+                                <div class="reqsub" id="reqMainList"></div>
+                                <details class="reqmore" id="reqMore">
+                                    <summary>More items</summary>
+                                    <div class="reqsub" id="reqMoreList"></div>
+                                </details>
+                                <div class="reqother">
+                                    <label class="check"><input type="checkbox" data-req="Other" /> Other</label>
+                                    <input type="text" id="reqOtherText" placeholder="Specify…" autocomplete="off"
+                                        aria-label="Other requirement" />
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                <label class="check only-straight"
+                    title="When sorting, this moveset comes first among movesets with the same points and distance (last when the sort is reversed)"><input
+                        type="checkbox" id="tiePriority" /> Has priority when there is a tie</label>
+                <div>
+                    <label for="newComment">Comment (optional)</label>
+                    <textarea id="newComment" rows="3" placeholder="Notes about this moveset"></textarea>
+                </div>
+                <div>
+                    <label for="newInstructions">Instructions (optional)</label>
+                    <textarea id="newInstructions" rows="4"
+                        placeholder="How to perform this moveset: setup and inputs"></textarea>
+                </div>
+                <div>
+                    <label for="newLink">Reference link (optional)</label>
+                    <div class="inputbtn">
+                        <input type="text" inputmode="url" id="newLink"
+                            placeholder="e.g. a YouTube video of the moveset" />
+                        <input type="text" id="newLinkTime" placeholder="0:00" aria-label="Start time in the video"
+                            title="Start time in the video: HH:MM:SS, MM:SS or seconds" />
+                        <button id="linkOpenBtn" class="iconbtn" type="button" title="Open the link in a new tab"
+                            aria-label="Open the link in a new tab">
+                            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                                <path d="M8 4 H4 V16 H16 V12 M11 3 H17 V9 M17 3 L9 11" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="mhint hidden" id="linkHint"></div>
+                </div>
+                <div class="step done only-angle hidden" id="degLine"></div>
+                <div class="step" id="pickStep"></div>
+                <div class="row">
+                    <button id="cancelBtn">Cancel</button>
+                    <button id="saveBtn" class="primary" disabled>Save</button>
+                </div>
+                <button id="deleteBtn" class="danger hidden">Delete this moveset</button>
+            </div>
+
+            <div>
+                <label>View</label>
+                <div class="row" id="viewMode">
+                    <button data-v="full" title="Every point of each shown moveset">Full path</button>
+                    <button data-v="compare" title="Only the first point of each moveset">Compare</button>
+                    <button data-v="chart"
+                        title="First points as a chart that fills the whole view (no background image)">
+                        Chart
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <div class="viewer">
+            <main>
+                <div class="stage" id="stage">
+                    <img src="ToT-final.png" alt="Carpet hall floor" id="img" draggable="false" />
+                    <svg id="overlay" viewBox="0 0 1920 3143" preserveAspectRatio="none"></svg>
+                </div>
+            </main>
+            <svg id="chart" class="hidden" aria-label="Chart of each moveset's first point"></svg>
+            <div class="results hidden" id="results" aria-live="polite"></div>
+            <div class="results right hidden" id="resultsR" aria-live="polite"></div>
+            <div class="results hidden" id="resultsS" aria-live="polite"></div>
+            <div class="zoomctl" id="zoomctl">
+                <button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+                <input type="text" id="zoomPct" inputmode="decimal" autocomplete="off" spellcheck="false"
+                    title="Click to type a zoom level, then press Enter" aria-label="Zoom level in percent" />
+                <button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+        </div>
+    </div>
+    <!-- Plain scripts (not modules) so the page also works when opened straight from disk. Order matters. -->
+    <script src="constants.js"></script>
+    <script src="shared.js"></script>
+    <script src="straight.js"></script>
+    <script src="angle.js"></script>
+    <script src="export-image.js"></script>
+    <!-- tot-image.js (the background image as a data URL) is loaded only when exporting an image -->
+</body>
+
+</html>
